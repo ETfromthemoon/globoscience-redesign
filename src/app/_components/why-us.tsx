@@ -90,8 +90,8 @@ export default function WhyUs() {
           {/* Mobile header — visible solo bajo lg */}
           <div className="pt-14 pb-2 text-center lg:hidden">
             <span className="eyebrow mb-2">Why Choose Us</span>
-            <h2 className="font-heading text-[clamp(1.4rem,5.5vw,1.8rem)] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary">
-              The <span className="text-brand">10 fastest</span> FDA&nbsp;approvals
+            <h2 className="display-serif text-[clamp(2rem,8vw,3.2rem)] font-medium leading-[0.95] text-text-primary">
+              The <span className="text-brand">10 fastest</span>{" "}FDA approvals
             </h2>
           </div>
 
@@ -102,8 +102,8 @@ export default function WhyUs() {
               <span className="eyebrow mb-3">
                 Why Choose Us
               </span>
-              <h2 className="mb-3 font-heading text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em] text-text-primary text-wrap-balance">
-                The <span className="text-brand">10 fastest</span> FDA&nbsp;approvals
+              <h2 className="display-serif mb-5 text-[clamp(2.35rem,3.6vw,4rem)] font-medium leading-[0.9] text-text-primary">
+                The <span className="text-brand">10 fastest</span>{" "}FDA approvals
               </h2>
               <p className="max-w-[240px] text-[0.8rem] leading-relaxed text-text-body">
                 Scroll to discover each reason we deliver first-cycle wins.
@@ -214,8 +214,8 @@ export default function WhyUs() {
                       zIndex: stackZ(dist),
                     }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className={`glass-light absolute inset-x-0 top-0 overflow-hidden rounded-sm p-8 ${
-                      isTop ? "glass-sheen border-l-[3px] border-l-brand shadow-[0_10px_34px_-10px_rgba(43,22,27,0.14)]" : ""
+                    className={`glass-light absolute inset-x-0 top-0 overflow-hidden p-8 ${
+                      isTop ? "glass-sheen border-l-[3px] border-l-brand shadow-[0_22px_70px_-20px_rgba(7,17,15,0.22)]" : ""
                     }`}
                     style={{ transformOrigin: "center top" }}
                   >

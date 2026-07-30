@@ -57,23 +57,25 @@ export default function Locations() {
   return (
     <section
       id="locations"
-      className="section-pad relative overflow-hidden bg-bg-alt"
+      className="paper-grid section-pad relative overflow-hidden bg-bg-primary"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="pointer-events-none absolute inset-0 bg-molecular opacity-[0.04]" />
 
-      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
+      <div className="shell relative z-10">
         {/* ── Full-width title ── */}
-        <div ref={headerRef} className="scroll-reveal mb-16 text-center">
-          <span className="eyebrow mb-3">
-            Global Presence
-          </span>
-          <h2 className="heading-2 mb-4">
-            Serving clients across{" "}
-            <span className="text-brand">100+</span> countries
-          </h2>
-          <p className="mx-auto max-w-[520px] text-base text-text-body">
+        <div ref={headerRef} className="scroll-reveal mb-20 grid items-end gap-8 border-b border-ink/10 pb-10 text-left lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <span className="eyebrow mb-6">
+              Global Presence
+            </span>
+            <h2 className="heading-2 mb-0">
+              Serving clients across{" "}
+              <span className="text-brand">100+</span> countries
+            </h2>
+          </div>
+          <p className="m-0 max-w-[520px] text-base leading-[1.8] text-text-body lg:justify-self-end">
             Our expertise extends globally with offices on four continents.
           </p>
         </div>
@@ -85,7 +87,7 @@ export default function Locations() {
             <div className="relative mx-auto w-full max-w-[560px]">
               <div
                 key={slideKey}
-                className="location-slide-enter group relative overflow-hidden rounded-lg"
+                className="location-slide-enter group relative overflow-hidden border border-ink/10"
                 style={{ minHeight: 380 }}
               >
                 {/* Photo background */}

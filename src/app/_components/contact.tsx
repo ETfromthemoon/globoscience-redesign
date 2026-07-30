@@ -1,113 +1,126 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          el.querySelectorAll(".scroll-reveal").forEach((c) => c.classList.add("is-visible"));
-          obs.unobserve(e.target);
-        }
-      },
-      { threshold: 0.1 }
+    const element = revealRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && entry.target.classList.add("is-visible"),
+      { threshold: 0.1 },
     );
-    obs.observe(el);
-    return () => obs.disconnect();
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
-  return (
-    <section id="contact" ref={ref} className="section-pad relative overflow-hidden bg-bg-primary">
-      <div className="pointer-events-none absolute inset-0 bg-molecular opacity-20" />
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitted(true);
+  }
 
-      <div className="relative z-10 mx-auto grid max-w-[1200px] gap-16 px-6 lg:grid-cols-2">
-        {/* Info */}
-        <div>
-          <div className="scroll-reveal mb-14">
-            <span className="eyebrow mb-4">
-              Let&apos;s Talk
-            </span>
-            <h2 className="heading-2 mb-5">
-              Start the <span className="text-brand">conversation</span>
+  return (
+    <section id="contact" className="relative overflow-hidden bg-[#dedbd1]">
+      <div className="paper-grid absolute inset-0 opacity-70" />
+      <div ref={revealRef} className="scroll-reveal shell relative z-10 grid border-x border-ink/10 lg:grid-cols-[0.78fr_1.22fr]">
+        <div className="flex flex-col justify-between border-b border-ink/10 px-6 py-16 lg:min-h-[820px] lg:border-b-0 lg:border-r lg:px-12 lg:py-24">
+          <div>
+            <span className="eyebrow mb-10">Strategic inquiry</span>
+            <h2 className="display-serif mb-8 max-w-[8ch] text-[clamp(4rem,6.5vw,7rem)] leading-[0.82] text-text-primary">
+              Let’s make complexity move.
             </h2>
-            <p className="max-w-[440px] leading-relaxed text-text-body">
-              If exceptional experience, transformative solutions, and verifiable
-              success are your criteria for a regulatory strategy partner, your
-              search ends here.
+            <p className="max-w-[420px] text-base leading-[1.8] text-text-body">
+              Share the inflection point your program is facing. Our team will
+              review your inquiry and identify the right strategic leaders to engage.
             </p>
           </div>
 
-          <div className="scroll-reveal space-y-6">
-            {[
-              { icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z", label: "Email", value: "innovate@globoscience.com" },
-              { icon: "M3 5h18v14H3zM3 5a2 2 0 012-2h14a2 2 0 012 2M16 3.5V7m-8-3.5V7", label: "Phone", value: "+1 617 583 5727" },
-              { icon: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z", label: "Headquarters", value: "One Washington Mall, Suite #1066, Boston, MA 02108", circle: "M12 7a3 3 0 100 6 3 3 0 000-6z" },
-            ].map(({ icon, label, value, circle }) => (
-              <div key={label} className="flex items-start gap-4">
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand/6 text-brand">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={icon} />
-                    {circle && <circle cx="12" cy="10" r="3" />}
-                  </svg>
-                </div>
-                <div>
-                  <p className="mb-0.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-brand/60">{label}</p>
-                  <p className="text-sm text-text-body">{value}</p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-16 border-t border-ink/12 pt-8">
+            <p className="mb-2 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-brand">Direct line</p>
+            <a href="mailto:innovate@globoscience.com" className="display-serif text-2xl text-text-primary transition-colors hover:text-brand">
+              innovate@globoscience.com
+            </a>
+            <p className="mb-0 mt-8 text-xs uppercase tracking-[0.12em] text-text-muted">
+              Boston · London · Amsterdam · Lyon · Toronto · Santiago · Rawalpindi
+            </p>
           </div>
         </div>
 
-        {/* Form */}
-        <div className="scroll-reveal">
-          <form
-            className="relative rounded-sm border border-[#2B161B]/10 border-t-[3px] border-t-brand bg-white/80 p-8 shadow-[0_14px_44px_-14px_rgba(43,22,27,0.16)] backdrop-blur-sm"
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <div className="mb-4">
-              <select
-                className="w-full cursor-pointer rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors focus:border-brand"
-                required
-                defaultValue=""
-              >
-                <option value="" disabled className="text-[#9b8a8d]">
-                  I&apos;m interested in...
-                </option>
-                <option className="text-[#2B161B]">Regulatory Strategy</option>
-                <option className="text-[#2B161B]">Product Development Consulting</option>
-                <option className="text-[#2B161B]">Clinical Development Optimization</option>
-                <option className="text-[#2B161B]">FDA / EMA Meeting Preparation</option>
-                <option className="text-[#2B161B]">General Inquiry</option>
-              </select>
+        <div className="bg-bg-primary/70 px-6 py-16 backdrop-blur-sm lg:px-16 lg:py-24">
+          {submitted ? (
+            <div className="flex min-h-[560px] flex-col items-start justify-center">
+              <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white">✓</span>
+              <p className="display-serif mb-5 text-5xl text-text-primary">Briefing received.</p>
+              <p className="max-w-[440px] text-base leading-relaxed text-text-body">
+                Thank you. A member of our senior team will review your inquiry
+                and contact you to arrange the right strategic conversation.
+              </p>
+              <button type="button" onClick={() => setSubmitted(false)} className="btn-ghost mt-8">
+                Submit another inquiry
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit}>
+              <div className="mb-12 flex items-center justify-between border-b border-ink/12 pb-5">
+                <p className="m-0 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-text-primary">Private briefing form</p>
+                <span className="text-[0.58rem] uppercase tracking-[0.15em] text-text-muted">01 / 01</span>
+              </div>
 
-            <div className="mb-4 grid gap-4 sm:grid-cols-2">
-              <input type="text" placeholder="Full Name" required className="rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none placeholder:text-[#2B161B]/35 transition-colors focus:border-brand" />
-              <input type="email" placeholder="Email Address" required className="rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none placeholder:text-[#2B161B]/35 transition-colors focus:border-brand" />
-            </div>
+              <label className="mb-9 block">
+                <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">Area of interest</span>
+                <select required defaultValue="" className="w-full border-0 border-b border-ink/20 bg-transparent py-4 text-base text-text-primary outline-none">
+                  <option value="" disabled>Select a strategic area</option>
+                  <option>Regulatory Strategy</option>
+                  <option>Product Development Consulting</option>
+                  <option>Clinical Development Optimization</option>
+                  <option>FDA / EMA Meeting Preparation</option>
+                  <option>General Inquiry</option>
+                </select>
+              </label>
 
-            <div className="mb-4 grid gap-4 sm:grid-cols-2">
-              <input type="text" placeholder="Company" className="rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none placeholder:text-[#2B161B]/35 transition-colors focus:border-brand" />
-              <input type="tel" placeholder="Phone" className="rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none placeholder:text-[#2B161B]/35 transition-colors focus:border-brand" />
-            </div>
+              <div className="grid gap-x-8 sm:grid-cols-2">
+                {[
+                  { label: "Full name", type: "text", name: "name" },
+                  { label: "Business email", type: "email", name: "email" },
+                  { label: "Company", type: "text", name: "company" },
+                  { label: "Phone", type: "tel", name: "phone" },
+                ].map((field) => (
+                  <label key={field.name} className="mb-9 block">
+                    <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">{field.label}</span>
+                    <input
+                      required={field.name === "name" || field.name === "email"}
+                      type={field.type}
+                      name={field.name}
+                      className="w-full border-0 border-b border-ink/20 bg-transparent py-3 text-base text-text-primary outline-none transition-colors focus:border-brand"
+                    />
+                  </label>
+                ))}
+              </div>
 
-            <textarea
-              placeholder="Tell us about your regulatory challenge..."
-              rows={4}
-              className="mb-6 w-full resize-y rounded-sm border border-[#2B161B]/12 bg-white px-4 py-3 text-sm text-text-primary outline-none placeholder:text-[#2B161B]/35 transition-colors focus:border-brand"
-            />
+              <label className="mb-10 block">
+                <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">What decision are you facing?</span>
+                <textarea
+                  required
+                  name="message"
+                  rows={4}
+                  className="w-full resize-none border-0 border-b border-ink/20 bg-transparent py-3 text-base text-text-primary outline-none transition-colors focus:border-brand"
+                />
+              </label>
 
-            <button type="submit"
-              className="btn-ghost rounded-sm px-10 py-3.5 text-sm">
-              Send Message
-            </button>
-          </form>
+              <div className="flex flex-wrap items-center justify-between gap-6">
+                <p className="m-0 max-w-[310px] text-xs leading-relaxed text-text-muted">
+                  Your inquiry is treated as confidential and reviewed by our senior team.
+                </p>
+                <button type="submit" className="btn-primary">
+                  Send briefing
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>

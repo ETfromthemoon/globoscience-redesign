@@ -1,101 +1,126 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import MolecularOrb from "./molecular-orb";
 
-export default function Hero() {
-  const line1Ref = useRef<HTMLParagraphElement>(null);
-  const line2Ref = useRef<HTMLHeadingElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
+const METRICS = [
+  { value: "10", label: "fastest FDA approvals" },
+  { value: "100+", label: "markets reached" },
+  { value: "07", label: "global offices" },
+];
 
-  useEffect(() => {
-    const seq = [
-      { el: line1Ref.current, delay: 400 },
-      { el: line2Ref.current, delay: 600 },
-      { el: subRef.current, delay: 800 },
-      { el: ctaRef.current, delay: 1000 },
-    ];
-    seq.forEach(({ el, delay }) => {
-      if (el) {
-        setTimeout(() => {
-          el.style.opacity = "1";
-          el.style.transform = "translateY(0)";
-          el.style.filter = "blur(0)";
-        }, delay);
-      }
-    });
-  }, []);
+export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const reveal = {
+    initial: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 34,
+      filter: reduceMotion ? "none" : "blur(8px)",
+    },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  };
 
   return (
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-bg-primary">
-      {/* Radial red accent */}
-      <div className="pointer-events-none absolute -top-[20%] -right-[10%] z-[1] h-[80%] w-[60%] rounded-full bg-[radial-gradient(ellipse,rgba(233,31,39,0.03)_0%,transparent_70%)]" />
+    <section className="grain relative min-h-[100svh] overflow-hidden bg-ink text-white">
+      <div className="hairline-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(240,68,76,0.16),transparent_29%),radial-gradient(circle_at_16%_110%,rgba(199,173,131,0.13),transparent_35%)]" />
+      <div className="pointer-events-none absolute left-[7%] top-0 h-full w-px bg-gradient-to-b from-transparent via-white/10 to-transparent" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1200px] items-center gap-8 px-6 py-24 lg:grid-cols-[1fr_520px]">
-        {/* Left: Text content */}
-        <div>
-          <p
-            ref={line1Ref}
-            className="mb-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-brand/70 opacity-0 translate-y-6 blur-sm transition-all duration-800"
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+      <div className="shell relative z-10 grid min-h-[100svh] items-center gap-10 pb-10 pt-32 lg:grid-cols-[1.08fr_0.92fr] lg:pb-8">
+        <div className="relative z-10 max-w-[760px]">
+          <motion.div
+            {...reveal}
+            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-8 flex items-center gap-4"
           >
-            Insight · Direction · Experience · Advice · Strategies
-          </p>
+            <span className="h-px w-10 bg-brand" />
+            <p className="m-0 text-[0.62rem] font-bold uppercase tracking-[0.24em] text-white/52">
+              Regulatory intelligence · Global execution
+            </p>
+          </motion.div>
 
-          <h1
-            ref={line2Ref}
-            className="mb-8 max-w-[680px] font-heading text-[clamp(2.6rem,5.5vw,5rem)] font-bold leading-[1.06] tracking-[-0.02em] text-text-primary opacity-0 translate-y-8 blur-sm transition-all duration-900"
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+          <motion.h1
+            {...reveal}
+            transition={{ duration: 1.1, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="display-serif mb-8 max-w-[11ch] text-[clamp(4rem,8.2vw,8.3rem)] leading-[0.82] text-[#f1efe7]"
           >
-            Architects of{" "}
-            <span className="relative inline-block text-brand">
-              innovative
-              <svg className="absolute -bottom-2 left-0 w-full" height="6" viewBox="0 0 200 6" preserveAspectRatio="none">
-                <motion.path
-                  d="M0 3 Q100 0 200 3"
-                  stroke="#E91F27" strokeWidth="1.5" fill="none"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.6 }}
-                  transition={{ duration: 0.9, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </svg>
-            </span>{" "}
-            regulatory pathways from molecule to&nbsp;marketplace
-          </h1>
+            Science becomes <em className="font-normal text-brand">direction.</em>
+          </motion.h1>
 
-          <p
-            ref={subRef}
-            className="mb-10 max-w-[520px] text-[1.05rem] leading-relaxed text-text-body opacity-0 translate-y-6 blur-sm transition-all duration-800"
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+          <motion.p
+            {...reveal}
+            transition={{ duration: 0.9, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-10 max-w-[590px] text-[clamp(1rem,1.35vw,1.15rem)] leading-[1.75] text-white/58"
           >
-            We transform scientific discoveries into differentiated therapeutics — creating regulatory strategies where no precedent or guidance exists.
-          </p>
+            We architect regulatory pathways for therapies that have no precedent,
+            turning scientific complexity into decisive global progress.
+          </motion.p>
 
-          <div
-            ref={ctaRef}
-            className="flex flex-wrap gap-4 opacity-0 translate-y-6 blur-sm transition-all duration-800"
-            style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
+          <motion.div
+            {...reveal}
+            transition={{ duration: 0.9, delay: 0.62, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center gap-4"
           >
-            <a href="#contact" className="btn-ghost magnetic-btn rounded-sm px-8 py-4 text-sm">
-              Start Your Approval Journey
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+            <a href="#contact" className="btn-primary magnetic-btn">
+              Begin a strategic briefing
+              <span aria-hidden="true">↗</span>
             </a>
-            <a href="#expertise"
-              className="magnetic-btn inline-flex items-center gap-2 rounded-sm border border-border-light bg-white/40 px-8 py-4 text-sm font-medium uppercase tracking-[0.08em] text-text-primary backdrop-blur-sm transition-all hover:border-brand/40 hover:text-brand/80">
-              Explore Expertise
+            <a
+              href="#expertise"
+              className="inline-flex min-h-14 items-center gap-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white/64 transition-colors hover:text-white"
+            >
+              Explore our intelligence
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/18">↓</span>
             </a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.88 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="relative hidden min-h-[620px] items-center justify-center lg:flex"
+        >
+          <div className="absolute h-[540px] w-[540px] rounded-full border border-white/[0.07]" />
+          <div className="absolute h-[430px] w-[430px] rounded-full border border-dashed border-brand/20" />
+          <div className="absolute left-2 top-[18%] font-mono text-[0.56rem] uppercase leading-[1.7] tracking-[0.18em] text-white/28">
+            Signal / 01<br />
+            Pathway active<br />
+            42.3601° N
           </div>
-        </div>
-
-        {/* Right: Molecular orb */}
-        <div className="hidden lg:flex items-center justify-center">
           <MolecularOrb />
-        </div>
+          <div className="absolute bottom-[13%] right-2 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+            </span>
+            <span className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/52">
+              Global network online
+            </span>
+          </div>
+        </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.05, duration: 0.8 }}
+        className="shell relative z-10 grid border-t border-white/10 sm:grid-cols-3"
+      >
+        {METRICS.map((metric, index) => (
+          <div
+            key={metric.label}
+            className={`flex items-baseline gap-4 py-5 sm:px-6 ${
+              index > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0" : ""
+            }`}
+          >
+            <span className="display-serif text-3xl text-mineral">{metric.value}</span>
+            <span className="max-w-[120px] text-[0.58rem] font-bold uppercase leading-[1.45] tracking-[0.16em] text-white/38">
+              {metric.label}
+            </span>
+          </div>
+        ))}
+      </motion.div>
     </section>
   );
 }

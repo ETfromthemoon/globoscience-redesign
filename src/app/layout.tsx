@@ -1,21 +1,43 @@
 import type { Metadata } from "next";
-import { Lato, Poppins } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import SmoothScroll from "./_components/smooth-scroll";
 import "./globals.css";
 
-const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-lato", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-poppins", display: "swap" });
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "GloboScience Inc. — Regulatory Strategy & Product Development",
-  description: "Architects of innovative regulatory pathways from molecule to marketplace. We transform scientific discoveries into differentiated therapeutics.",
-  openGraph: { title: "GloboScience Inc.", description: "Strategic regulatory problem solver and product development consulting partner of choice.", url: "https://globoscience.com", siteName: "GloboScience Inc.", locale: "en_US", type: "website" },
-  twitter: { card: "summary_large_image", title: "GloboScience Inc.", description: "Strategic regulatory problem solver and product development consulting partner of choice." },
+  title: "GloboScience Inc. | Regulatory Intelligence",
+  description:
+    "Architects of innovative regulatory pathways from molecule to marketplace. We transform scientific complexity into decisive global progress.",
+  openGraph: {
+    title: "GloboScience Inc.",
+    description: "Strategic regulatory intelligence for therapies without precedent.",
+    url: "https://globoscience.com",
+    siteName: "GloboScience Inc.",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GloboScience Inc.",
+    description: "Strategic regulatory intelligence for therapies without precedent.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${lato.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${cormorant.variable}`}>
       <body className="font-body antialiased">
         <SmoothScroll />
         {children}
