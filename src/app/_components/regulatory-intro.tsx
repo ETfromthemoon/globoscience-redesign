@@ -12,10 +12,10 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 function DesktopPathway() {
   const stages = [
-    { x: 360, y: 510, label: "Strategy", delay: 1.02 },
-    { x: 645, y: 354, label: "Clinical", delay: 1.33 },
-    { x: 945, y: 454, label: "Submission", delay: 1.62 },
-    { x: 1250, y: 270, label: "Approval", delay: 1.9 },
+    { x: 360, y: 510, label: "Strategy", delay: 1.62 },
+    { x: 645, y: 354, label: "Clinical", delay: 2.08 },
+    { x: 945, y: 454, label: "Submission", delay: 2.53 },
+    { x: 1250, y: 270, label: "Approval", delay: 3.02 },
   ];
 
   return (
@@ -49,7 +49,7 @@ function DesktopPathway() {
             d={path}
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: [0, 0.2, 0.06] }}
-            transition={{ duration: 1.2, delay: 0.12 + index * 0.08, ease: EASE }}
+            transition={{ duration: 1.75, delay: 0.18 + index * 0.12, ease: EASE }}
           />
         ))}
       </g>
@@ -61,7 +61,7 @@ function DesktopPathway() {
         strokeWidth="2.2"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 1.55, delay: 0.58, ease: [0.45, 0, 0.15, 1] }}
+        transition={{ duration: 2.35, delay: 1.02, ease: [0.45, 0, 0.15, 1] }}
       />
 
       <motion.circle
@@ -74,7 +74,7 @@ function DesktopPathway() {
           offsetPath:
             'path("M80 690 C190 640 260 595 360 510 C450 430 535 380 645 354 C755 328 845 385 945 454 C1050 525 1140 395 1250 270 C1300 214 1342 185 1390 160")',
         }}
-        transition={{ duration: 1.65, delay: 0.55, ease: [0.45, 0, 0.15, 1] }}
+        transition={{ duration: 2.45, delay: 0.96, ease: [0.45, 0, 0.15, 1] }}
       />
 
       {stages.map((stage) => (
@@ -124,10 +124,10 @@ function DesktopPathway() {
 
 function MobilePathway() {
   const stages = [
-    { x: 74, y: 638, label: "Strategy", delay: 0.65 },
-    { x: 151, y: 500, label: "Clinical", delay: 0.9 },
-    { x: 238, y: 357, label: "Submission", delay: 1.13 },
-    { x: 326, y: 206, label: "Approval", delay: 1.36 },
+    { x: 74, y: 638, label: "Strategy", delay: 1.35 },
+    { x: 151, y: 500, label: "Clinical", delay: 1.82 },
+    { x: 238, y: 357, label: "Submission", delay: 2.28 },
+    { x: 326, y: 206, label: "Approval", delay: 2.76 },
   ];
 
   return (
@@ -155,7 +155,7 @@ function MobilePathway() {
             d={path}
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: [0, 0.18, 0.05] }}
-            transition={{ duration: 0.9, delay: 0.08 + index * 0.08, ease: EASE }}
+            transition={{ duration: 1.45, delay: 0.12 + index * 0.12, ease: EASE }}
           />
         ))}
       </g>
@@ -167,7 +167,7 @@ function MobilePathway() {
         strokeWidth="2"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.38, ease: [0.45, 0, 0.15, 1] }}
+        transition={{ duration: 2.05, delay: 0.78, ease: [0.45, 0, 0.15, 1] }}
       />
 
       <motion.circle
@@ -180,7 +180,7 @@ function MobilePathway() {
           offsetPath:
             'path("M20 744 C42 700 52 676 74 638 C104 587 126 546 151 500 C179 449 209 405 238 357 C267 309 295 259 326 206 C344 175 360 143 374 108")',
         }}
-        transition={{ duration: 1.3, delay: 0.35, ease: [0.45, 0, 0.15, 1] }}
+        transition={{ duration: 2.15, delay: 0.72, ease: [0.45, 0, 0.15, 1] }}
       />
 
       {stages.map((stage) => (
@@ -219,8 +219,8 @@ function MobilePathway() {
 
 export default function RegulatoryIntro({ onReveal, onComplete }: RegulatoryIntroProps) {
   useEffect(() => {
-    const revealTimer = window.setTimeout(onReveal, 2350);
-    const completeTimer = window.setTimeout(onComplete, 3300);
+    const revealTimer = window.setTimeout(onReveal, 3750);
+    const completeTimer = window.setTimeout(onComplete, 5100);
     const skip = () => {
       onReveal();
       onComplete();
@@ -248,22 +248,35 @@ export default function RegulatoryIntro({ onReveal, onComplete }: RegulatoryIntr
         className="absolute inset-x-0 top-0 z-0 h-1/2 bg-ink"
         initial={{ y: 0 }}
         animate={{ y: "-101%" }}
-        transition={{ duration: 0.85, delay: 2.48, ease: EASE }}
+        transition={{ duration: 1.15, delay: 3.88, ease: EASE }}
       />
       <motion.div
         className="absolute inset-x-0 bottom-0 z-0 h-1/2 bg-ink"
         initial={{ y: 0 }}
         animate={{ y: "101%" }}
-        transition={{ duration: 0.85, delay: 2.48, ease: EASE }}
+        transition={{ duration: 1.15, delay: 3.88, ease: EASE }}
       />
 
       <motion.div
         className="hairline-grid absolute inset-0 z-10 bg-ink"
         animate={{ opacity: [1, 1, 0] }}
-        transition={{ times: [0, 0.78, 1], duration: 2.65 }}
+        transition={{ times: [0, 0.86, 1], duration: 4.18 }}
       >
         <div className="hidden sm:block"><DesktopPathway /></div>
         <div className="sm:hidden"><MobilePathway /></div>
+
+        <motion.p
+          className="display-serif absolute left-6 top-[19%] z-20 m-0 max-w-[7ch] text-[clamp(3.2rem,6.8vw,7.7rem)] leading-[0.84] text-[#f1efe7] sm:left-10"
+          initial={{ opacity: 0, y: 26, filter: "blur(8px)" }}
+          animate={{
+            opacity: [0, 1, 1, 0],
+            y: [26, 0, 0, -18],
+            filter: ["blur(8px)", "blur(0px)", "blur(0px)", "blur(5px)"],
+          }}
+          transition={{ duration: 2.2, times: [0, 0.2, 0.68, 1], ease: EASE }}
+        >
+          No precedent. One clear path.
+        </motion.p>
 
         <div className="absolute left-6 top-7 sm:left-10 sm:top-9">
           <motion.p
@@ -296,7 +309,7 @@ export default function RegulatoryIntro({ onReveal, onComplete }: RegulatoryIntr
               className="h-px bg-brand"
               initial={{ width: 0 }}
               animate={{ width: "100%" }}
-              transition={{ duration: 1.55, delay: 0.5, ease: [0.45, 0, 0.15, 1] }}
+              transition={{ duration: 2.45, delay: 0.92, ease: [0.45, 0, 0.15, 1] }}
             />
           </div>
         </motion.div>
@@ -305,7 +318,7 @@ export default function RegulatoryIntro({ onReveal, onComplete }: RegulatoryIntr
           className="absolute right-6 top-[16%] text-right sm:right-10 sm:top-9"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.95, duration: 0.45 }}
+          transition={{ delay: 3.12, duration: 0.55 }}
         >
           <p className="mb-1 text-[0.58rem] tracking-[0.06em] text-white/34">Pathway resolved</p>
           <p className="display-serif m-0 text-[clamp(2.4rem,5vw,5.7rem)] leading-none text-[#f1efe7]">
