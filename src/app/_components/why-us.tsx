@@ -120,7 +120,7 @@ export default function WhyUs() {
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 truncate font-heading text-[0.8rem] font-semibold uppercase tracking-[0.1em] text-brand"
+                    className="absolute inset-0 truncate font-heading text-[0.8rem] font-semibold tracking-[0.035em] text-brand"
                   >
                     {REASONS[activeIndex].title}
                   </motion.p>
@@ -146,9 +146,9 @@ export default function WhyUs() {
                       aria-label={`Reason ${i + 1}: ${r.title}`}
                     >
                       <span
-                        className={`h-[3px] w-full rounded-full transition-all duration-500 ${
+                        className={`h-px w-full transition-all duration-500 ${
                           isActive
-                            ? "bg-brand shadow-[0_0_8px_rgba(233,31,39,0.45)]"
+                            ? "bg-brand"
                             : isPast
                               ? "bg-brand/40"
                               : "bg-brand/12 group-hover:bg-brand/30"
@@ -214,8 +214,8 @@ export default function WhyUs() {
                       zIndex: stackZ(dist),
                     }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className={`glass-light absolute inset-x-0 top-0 overflow-hidden p-8 ${
-                      isTop ? "glass-sheen border-l-[3px] border-l-brand shadow-[0_22px_70px_-20px_rgba(7,17,15,0.22)]" : ""
+                    className={`absolute inset-x-0 top-0 overflow-hidden border border-ink/10 bg-bg-primary/90 p-8 ${
+                      isTop ? "border-l-[3px] border-l-brand shadow-[0_20px_60px_-28px_rgba(7,17,15,0.25)]" : ""
                     }`}
                     style={{ transformOrigin: "center top" }}
                   >
@@ -259,11 +259,11 @@ export default function WhyUs() {
                   window.scrollTo({ top: targetY, behavior: "smooth" });
                 }
               }}
-              className={`rounded-full transition-all duration-400 ${
+              className={`transition-all duration-400 ${
                 i === activeIndex
-                  ? "h-[5px] w-6 bg-brand shadow-[0_0_6px_rgba(233,31,39,0.4)]"
+                  ? "h-px w-6 bg-brand"
                   : i < activeIndex
-                    ? "h-[4px] w-[4px] bg-brand/30"
+                    ? "h-px w-2 bg-brand/30"
                     : "h-[4px] w-[4px] bg-border-light"
               }`}
               aria-label={`Reason ${i + 1}`}

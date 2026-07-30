@@ -24,7 +24,7 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="paper-grid relative overflow-hidden bg-bg-primary">
+    <section id="about" className="relative overflow-hidden bg-bg-primary">
       <div className="shell grid border-x border-ink/[0.07] lg:grid-cols-[0.72fr_1.28fr]">
         <aside className="relative border-b border-ink/[0.07] px-6 py-16 lg:border-b-0 lg:border-r lg:px-10 lg:py-28">
           <div className="lg:sticky lg:top-32">
@@ -50,14 +50,14 @@ export default function About() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(240,68,76,0.2),transparent_32%)]" />
               <div className="grid min-h-[430px] lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="relative z-10 flex flex-col justify-between p-8 lg:p-10">
-                  <span className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-mineral">
+                  <span className="technical-label text-mineral">
                     Collective intelligence
                   </span>
                   <blockquote className="m-0">
                     <p className="display-serif mb-6 text-[clamp(2rem,3.2vw,3.5rem)] leading-[0.98] text-[#f1efe7]">
                       “We create clarity where no precedent or guidance exists.”
                     </p>
-                    <footer className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-white/38">
+                    <footer className="text-[0.68rem] font-medium tracking-[0.04em] text-white/38">
                       Lorna L. Langdon · Chairwoman
                     </footer>
                   </blockquote>

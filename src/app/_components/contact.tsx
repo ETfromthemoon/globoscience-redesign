@@ -24,7 +24,6 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden bg-[#dedbd1]">
-      <div className="paper-grid absolute inset-0 opacity-70" />
       <div ref={revealRef} className="scroll-reveal shell relative z-10 grid border-x border-ink/10 lg:grid-cols-[0.78fr_1.22fr]">
         <div className="flex flex-col justify-between border-b border-ink/10 px-6 py-16 lg:min-h-[820px] lg:border-b-0 lg:border-r lg:px-12 lg:py-24">
           <div>
@@ -39,7 +38,7 @@ export default function Contact() {
           </div>
 
           <div className="mt-16 border-t border-ink/12 pt-8">
-            <p className="mb-2 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-brand">Direct line</p>
+            <p className="technical-label mb-2 text-brand">Direct line</p>
             <a href="mailto:innovate@globoscience.com" className="display-serif text-2xl text-text-primary transition-colors hover:text-brand">
               innovate@globoscience.com
             </a>
@@ -52,7 +51,7 @@ export default function Contact() {
         <div className="bg-bg-primary/70 px-6 py-16 backdrop-blur-sm lg:px-16 lg:py-24">
           {submitted ? (
             <div className="flex min-h-[560px] flex-col items-start justify-center">
-              <span className="mb-8 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-xl text-white">✓</span>
+              <span className="mb-8 flex h-14 w-14 items-center justify-center border border-brand text-xl text-brand">✓</span>
               <p className="display-serif mb-5 text-5xl text-text-primary">Briefing received.</p>
               <p className="max-w-[440px] text-base leading-relaxed text-text-body">
                 Thank you. A member of our senior team will review your inquiry
@@ -65,12 +64,12 @@ export default function Contact() {
           ) : (
             <form onSubmit={handleSubmit}>
               <div className="mb-12 flex items-center justify-between border-b border-ink/12 pb-5">
-                <p className="m-0 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-text-primary">Private briefing form</p>
-                <span className="text-[0.58rem] uppercase tracking-[0.15em] text-text-muted">01 / 01</span>
+                <p className="technical-label m-0 text-text-primary">Private briefing form</p>
+                <span className="text-[0.62rem] tracking-[0.05em] text-text-muted">01 / 01</span>
               </div>
 
               <label className="mb-9 block">
-                <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">Area of interest</span>
+                <span className="technical-label mb-3 block text-text-muted">Area of interest</span>
                 <select required defaultValue="" className="w-full border-0 border-b border-ink/20 bg-transparent py-4 text-base text-text-primary outline-none">
                   <option value="" disabled>Select a strategic area</option>
                   <option>Regulatory Strategy</option>
@@ -89,7 +88,7 @@ export default function Contact() {
                   { label: "Phone", type: "tel", name: "phone" },
                 ].map((field) => (
                   <label key={field.name} className="mb-9 block">
-                    <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">{field.label}</span>
+                    <span className="technical-label mb-3 block text-text-muted">{field.label}</span>
                     <input
                       required={field.name === "name" || field.name === "email"}
                       type={field.type}
@@ -101,7 +100,7 @@ export default function Contact() {
               </div>
 
               <label className="mb-10 block">
-                <span className="mb-3 block text-[0.58rem] font-bold uppercase tracking-[0.17em] text-text-muted">What decision are you facing?</span>
+                <span className="technical-label mb-3 block text-text-muted">What decision are you facing?</span>
                 <textarea
                   required
                   name="message"

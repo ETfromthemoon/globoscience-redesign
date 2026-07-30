@@ -125,8 +125,8 @@ export default function Locations() {
                 </div>
 
                 {/* Counter badge */}
-                <div className="absolute top-4 right-5 z-10 flex items-center gap-2 rounded-full border border-white/[0.08] bg-black/30 px-4 py-1.5 backdrop-blur-md">
-                  <span className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-white/35">
+                <div className="absolute right-5 top-4 z-10 flex items-center gap-2 border-l border-brand bg-black/20 px-3 py-1.5 backdrop-blur-md">
+                  <span className="technical-label text-white/35">
                     Office
                   </span>
                   <span className="font-heading text-base font-bold text-brand">
@@ -139,7 +139,7 @@ export default function Locations() {
               <div className="mt-6 flex items-center justify-center gap-3">
                 <button
                   onClick={prev}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
+                  className="flex h-9 w-9 items-center justify-center border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
                   aria-label="Previous"
                 >
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -155,10 +155,10 @@ export default function Locations() {
                       aria-label={`${l.city} office`}
                     >
                       <span
-                        className={`rounded-full transition-all duration-400 ${
+                        className={`transition-all duration-400 ${
                           i === active
-                            ? "h-[5px] w-5 bg-brand shadow-[0_0_8px_rgba(233,31,39,0.4)]"
-                            : "h-[4px] w-[4px] bg-text-muted group-hover/dot:bg-brand/40"
+                            ? "h-px w-6 bg-brand"
+                            : "h-px w-2 bg-text-muted group-hover/dot:bg-brand/40"
                         }`}
                       />
                     </button>
@@ -166,7 +166,7 @@ export default function Locations() {
                 </div>
                 <button
                   onClick={next}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
+                  className="flex h-9 w-9 items-center justify-center border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
                   aria-label="Next"
                 >
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -197,7 +197,7 @@ export default function Locations() {
               />
               <WireframeGlobe locations={LOCATIONS} activeIndex={active} />
               {/* Label: rotate hint */}
-              <p className="mt-3 text-center text-[0.6rem] font-medium uppercase tracking-[0.14em] text-text-muted">
+              <p className="mt-3 text-center text-[0.66rem] font-medium tracking-[0.04em] text-text-muted">
                 Rotating to active location
               </p>
             </div>

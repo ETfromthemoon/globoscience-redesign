@@ -21,7 +21,7 @@ export default function BackToTop() {
       animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-border-light bg-white/80 shadow-lg backdrop-blur-md transition-colors hover:border-brand hover:text-brand ${
+      className={`fixed bottom-6 right-6 z-50 flex h-12 w-8 items-center justify-center border-x-0 border-y border-border-strong bg-bg-primary/90 text-text-muted backdrop-blur-md transition-colors hover:border-brand hover:text-brand ${
         visible ? "" : "pointer-events-none"
       }`}
       aria-label="Back to top"

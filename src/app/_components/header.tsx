@@ -69,7 +69,7 @@ export default function Header() {
                   key={label}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-[0.61rem] font-bold uppercase tracking-[0.18em] transition-colors ${
+                  className={`text-[0.7rem] font-semibold tracking-[0.055em] transition-colors ${
                     active
                       ? "text-brand"
                       : scrolled
@@ -81,15 +81,16 @@ export default function Header() {
                 </a>
               );
             })}
-            <a href="#contact" className="btn-primary !min-h-11 !px-5">
+            <a href="#contact" className={`btn-primary !min-h-11 ${scrolled ? "" : "btn-on-dark"}`}>
               Strategic briefing
+              <span aria-hidden="true">↗</span>
             </a>
           </nav>
 
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className={`flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full border lg:hidden ${
+            className={`flex h-11 w-11 flex-col items-center justify-center gap-[5px] border lg:hidden ${
               scrolled ? "border-ink/15" : "border-white/18"
             }`}
             aria-label="Open menu"
@@ -109,7 +110,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/18 text-2xl font-light text-white"
+              className="flex h-11 w-11 items-center justify-center border border-white/18 text-2xl font-light text-white"
               aria-label="Close menu"
             >
               ×
@@ -129,8 +130,9 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary w-full">
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary btn-on-dark w-full">
             Begin a strategic briefing
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>

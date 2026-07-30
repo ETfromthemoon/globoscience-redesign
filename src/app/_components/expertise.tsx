@@ -53,7 +53,6 @@ export default function Expertise() {
   return (
     <section id="expertise" className="grain relative overflow-hidden bg-ink py-[var(--space-section)] text-white">
       <div className="hairline-grid absolute inset-0 opacity-45" />
-      <div className="pointer-events-none absolute -right-40 top-1/3 h-[600px] w-[600px] rounded-full bg-brand/[0.07] blur-[100px]" />
 
       <div className="shell relative z-10">
         <header className="mb-16 grid items-end gap-10 border-b border-white/10 pb-12 lg:grid-cols-[1.2fr_0.8fr]">
@@ -88,8 +87,8 @@ export default function Expertise() {
                 </span>
                 <span className="display-serif text-[clamp(1.65rem,2.7vw,2.7rem)] leading-none">{item.title}</span>
                 <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full border transition-all ${
-                    active === index ? "rotate-45 border-brand bg-brand text-white" : "border-white/12"
+                  className={`flex h-8 w-8 items-center justify-center border transition-all ${
+                    active === index ? "rotate-45 border-brand text-brand" : "border-white/12"
                   }`}
                   aria-hidden="true"
                 >
@@ -109,7 +108,7 @@ export default function Expertise() {
             </div>
             <div key={selected.code} className="location-slide-enter relative flex h-full flex-col">
               <div className="mb-auto">
-                <p className="mb-8 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-mineral">{selected.eyebrow}</p>
+                <p className="technical-label mb-8 text-mineral">{selected.eyebrow}</p>
                 <h3 className="display-serif mb-8 max-w-[9ch] text-[clamp(3.3rem,6vw,6.4rem)] leading-[0.85] text-white">
                   {selected.title}
                 </h3>
@@ -121,8 +120,8 @@ export default function Expertise() {
               <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-3">
                 {selected.signals.map((signal) => (
                   <div key={signal} className="bg-ink-soft px-5 py-5">
-                    <span className="mb-3 block h-1.5 w-1.5 rounded-full bg-brand" />
-                    <span className="text-[0.6rem] font-bold uppercase leading-relaxed tracking-[0.14em] text-white/56">
+                    <span className="mb-3 block h-px w-6 bg-brand" />
+                    <span className="technical-label leading-relaxed text-white/56">
                       {signal}
                     </span>
                   </div>
@@ -133,10 +132,10 @@ export default function Expertise() {
         </div>
 
         <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-white/10 pt-7">
-          <p className="m-0 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-white/28">
+          <p className="technical-label m-0 text-white/28">
             Integrated across the full product lifecycle
           </p>
-          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.58rem] font-bold uppercase tracking-[0.15em] text-white/52">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.66rem] font-medium tracking-[0.04em] text-white/52">
             <span>Discovery</span><span>Clinical</span><span>Submission</span><span>Approval</span>
           </div>
         </div>

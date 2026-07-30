@@ -19,9 +19,8 @@ export default function CTABanner() {
 
   return (
     <section className="grain relative overflow-hidden bg-ink py-[clamp(7rem,12vw,13rem)] text-white">
-      <div className="hairline-grid absolute inset-0 opacity-40" />
       <CTAMolecularField />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(240,68,76,0.14),transparent_66%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-mineral/20 to-transparent" />
 
       <div ref={revealRef} className="scroll-reveal shell relative z-10 text-center">
         <span className="eyebrow mb-10">The mission</span>
@@ -32,13 +31,13 @@ export default function CTABanner() {
           Regulatory science can be more than a requirement. In the right hands,
           it becomes a strategic advantage for patients, programs, and markets.
         </p>
-        <a href="#contact" className="btn-primary magnetic-btn">
+        <a href="#contact" className="btn-primary btn-on-dark magnetic-btn">
           Schedule a consultation
           <span aria-hidden="true">↗</span>
         </a>
       </div>
 
-      <p className="absolute bottom-7 left-1/2 z-10 m-0 -translate-x-1/2 whitespace-nowrap text-[0.54rem] font-bold uppercase tracking-[0.24em] text-white/20">
+      <p className="absolute bottom-7 left-1/2 z-10 m-0 -translate-x-1/2 whitespace-nowrap text-[0.62rem] tracking-[0.06em] text-white/20">
         Precision · Foresight · Impact
       </p>
     </section>
