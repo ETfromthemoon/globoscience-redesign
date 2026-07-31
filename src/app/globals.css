@@ -324,6 +324,7 @@ select:focus-visible {
 .pathway-branch-fragments path,
 .pathway-primary-line,
 .pathway-primary-veil,
+.pathway-volume path,
 .pathway-flow-segment {
   fill: none;
   vector-effect: non-scaling-stroke;
@@ -350,8 +351,19 @@ select:focus-visible {
 
 .pathway-primary-veil,
 .pathway-primary-line,
+.pathway-volume path,
 .pathway-flow-segment {
   stroke-linecap: round;
+}
+
+.pathway-volume-outer {
+  stroke-width: 54;
+  opacity: 0.018;
+}
+
+.pathway-volume-inner {
+  stroke-width: 15;
+  opacity: 0.065;
 }
 
 .pathway-primary-veil {
@@ -371,6 +383,38 @@ select:focus-visible {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
+}
+
+.pathway-atmosphere {
+  --light-x: 50%;
+  --light-y: 50%;
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(
+    ellipse 34% 44% at var(--light-x) var(--light-y),
+    rgba(255, 117, 111, 0.18) 0,
+    rgba(239, 77, 72, 0.075) 32%,
+    rgba(239, 77, 72, 0.022) 54%,
+    transparent 72%
+  );
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: var(--light-x) var(--light-y);
+}
+
+.pathway-atmosphere-clinical {
+  --light-x: 43%;
+  --light-y: 48%;
+}
+
+.pathway-atmosphere-submission {
+  --light-x: 66%;
+  --light-y: 51%;
+}
+
+.pathway-atmosphere-approval {
+  --light-x: 82%;
+  --light-y: 24%;
 }
 
 .pathway-resolution {
@@ -405,12 +449,34 @@ select:focus-visible {
 
 .pathway-field.is-active .pathway-flow-segment,
 .pathway-field.is-active .pathway-stage-signal,
+.pathway-field.is-active .pathway-volume path,
+.pathway-field.is-active .pathway-atmosphere,
 .pathway-field.is-active .pathway-resolution,
 .pathway-field.is-active .pathway-alternatives,
 .pathway-field.is-active .pathway-branch-fragments {
   animation-duration: 8s;
   animation-timing-function: var(--ease-luxury);
   animation-iteration-count: infinite;
+}
+
+.pathway-field.is-active .pathway-volume-outer {
+  animation-name: pathway-volume-outer;
+}
+
+.pathway-field.is-active .pathway-volume-inner {
+  animation-name: pathway-volume-inner;
+}
+
+.pathway-field.is-active .pathway-atmosphere-clinical {
+  animation-name: pathway-light-clinical;
+}
+
+.pathway-field.is-active .pathway-atmosphere-submission {
+  animation-name: pathway-light-submission;
+}
+
+.pathway-field.is-active .pathway-atmosphere-approval {
+  animation-name: pathway-light-approval;
 }
 
 .pathway-field.is-active .pathway-flow-segment-1 {
@@ -483,6 +549,45 @@ select:focus-visible {
   96%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
+@keyframes pathway-volume-outer {
+  0%, 8% { opacity: 0.012; }
+  30% { opacity: 0.026; }
+  50% { opacity: 0.034; }
+  72% { opacity: 0.052; }
+  90% { opacity: 0.026; }
+  100% { opacity: 0.012; }
+}
+
+@keyframes pathway-volume-inner {
+  0%, 8% { opacity: 0.04; }
+  30% { opacity: 0.075; }
+  50% { opacity: 0.09; }
+  72% { opacity: 0.14; }
+  90% { opacity: 0.075; }
+  100% { opacity: 0.04; }
+}
+
+@keyframes pathway-light-clinical {
+  0%, 19% { opacity: 0; transform: scale(0.96); }
+  29% { opacity: 0.75; transform: scale(1); }
+  38% { opacity: 0.18; transform: scale(1.025); }
+  45%, 100% { opacity: 0; transform: scale(1.035); }
+}
+
+@keyframes pathway-light-submission {
+  0%, 38% { opacity: 0; transform: scale(0.96); }
+  48% { opacity: 0.82; transform: scale(1); }
+  57% { opacity: 0.2; transform: scale(1.025); }
+  64%, 100% { opacity: 0; transform: scale(1.035); }
+}
+
+@keyframes pathway-light-approval {
+  0%, 57% { opacity: 0; transform: scale(0.96); }
+  69% { opacity: 1; transform: scale(1); }
+  83% { opacity: 0.38; transform: scale(1.03); }
+  96%, 100% { opacity: 0; transform: scale(1.05); }
+}
+
 @keyframes pathway-stage-1 {
   0%, 24% { opacity: 0; transform: scale(0.3); }
   29% { opacity: 0.8; }
@@ -521,6 +626,35 @@ select:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .pathway-atmosphere {
+    background: radial-gradient(
+      ellipse 48% 36% at var(--light-x) var(--light-y),
+      rgba(255, 117, 111, 0.17) 0,
+      rgba(239, 77, 72, 0.065) 34%,
+      rgba(239, 77, 72, 0.018) 55%,
+      transparent 74%
+    );
+  }
+
+  .pathway-atmosphere-clinical {
+    --light-x: 91%;
+    --light-y: 75%;
+  }
+
+  .pathway-atmosphere-submission {
+    --light-x: 89%;
+    --light-y: 50%;
+  }
+
+  .pathway-atmosphere-approval {
+    --light-x: 87%;
+    --light-y: 24%;
+  }
+
+  .pathway-volume-outer {
+    stroke-width: 38;
+  }
+
   .pathway-resolution {
     background:
       radial-gradient(
@@ -660,6 +794,7 @@ select:focus-visible {
   }
   .pathway-primary-line,
   .pathway-primary-veil,
+  .pathway-volume path,
   .pathway-flow-segment {
     stroke-dashoffset: 0;
   }
@@ -669,6 +804,19 @@ select:focus-visible {
   }
   .pathway-primary-veil {
     opacity: 0.08;
+  }
+  .pathway-volume-outer {
+    opacity: 0.025;
+  }
+  .pathway-volume-inner {
+    opacity: 0.09;
+  }
+  .pathway-atmosphere {
+    opacity: 0;
+    transform: none;
+  }
+  .pathway-atmosphere-approval {
+    opacity: 0.3;
   }
   .pathway-resolution {
     opacity: 0.35;

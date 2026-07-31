@@ -66,6 +66,7 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [formVisible, setFormVisible] = useState(false);
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
@@ -77,7 +78,12 @@ export default function Contact() {
     const element = revealRef.current;
     if (!element) return;
     const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && entry.target.classList.add("is-visible"),
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          setFormVisible(true);
+        }
+      },
       { threshold: 0.1 },
     );
     observer.observe(element);
@@ -85,6 +91,7 @@ export default function Contact() {
   }, []);
 
   useEffect(() => {
+    if (!formVisible) return;
     if (submitted) {
       window.requestAnimationFrame(() => successRef.current?.focus());
       return;
@@ -93,7 +100,7 @@ export default function Contact() {
     if (focusTarget instanceof HTMLElement) {
       window.requestAnimationFrame(() => focusTarget.focus());
     }
-  }, [currentStep.name, submitted]);
+  }, [currentStep.name, formVisible, submitted]);
 
   function goToStep(nextStep: number) {
     setDirection(nextStep > step ? 1 : -1);

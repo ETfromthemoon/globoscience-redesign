@@ -64,6 +64,10 @@ function DesktopField() {
         <path d="M945 465 C1010 524 1098 546 1188 516" />
       </g>
 
+      <g className="pathway-volume" stroke="url(#desktop-pathway-flow)">
+        <path className="pathway-volume-outer" d={DESKTOP_ROUTE} />
+        <path className="pathway-volume-inner" d={DESKTOP_ROUTE} />
+      </g>
       <path className="pathway-primary-veil" d={DESKTOP_ROUTE} />
       <path className="pathway-primary-line" d={DESKTOP_ROUTE} />
       <g className="pathway-flow" stroke="url(#desktop-pathway-flow)">
@@ -129,6 +133,10 @@ function MobileField() {
         <path d="M300 420 C240 392 214 340 198 286" />
       </g>
 
+      <g className="pathway-volume" stroke="url(#mobile-pathway-flow)">
+        <path className="pathway-volume-outer" d={MOBILE_ROUTE} />
+        <path className="pathway-volume-inner" d={MOBILE_ROUTE} />
+      </g>
       <path className="pathway-primary-veil" d={MOBILE_ROUTE} />
       <path className="pathway-primary-line" d={MOBILE_ROUTE} />
       <g className="pathway-flow" stroke="url(#mobile-pathway-flow)">
@@ -167,6 +175,9 @@ export default function RegulatoryPathwayField({
       }`}
       aria-hidden="true"
     >
+      <span className="pathway-atmosphere pathway-atmosphere-clinical" />
+      <span className="pathway-atmosphere pathway-atmosphere-submission" />
+      <span className="pathway-atmosphere pathway-atmosphere-approval" />
       <span className="pathway-resolution" />
       <DesktopField />
       <MobileField />
