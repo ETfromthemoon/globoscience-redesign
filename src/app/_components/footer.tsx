@@ -13,13 +13,13 @@ export default function Footer() {
       <div className="shell relative z-10">
         <div className="grid gap-14 border-b border-white/10 pb-14 md:grid-cols-[1.3fr_0.7fr_0.7fr]">
           <div>
-            <div className="mb-8 inline-flex bg-[#f7f3f5] px-4 py-3">
+            <div className="mb-8 inline-flex">
               <Image
                 src="/assets/glob-logo.png"
                 alt="GloboScience"
                 width={2560}
                 height={492}
-                className="h-auto w-[210px]"
+                className="h-auto w-[210px] brightness-0 invert opacity-90"
               />
             </div>
             <p className="display-serif max-w-[11ch] text-[clamp(2.3rem,4vw,4rem)] leading-[0.92] text-[#f1efe7]">
