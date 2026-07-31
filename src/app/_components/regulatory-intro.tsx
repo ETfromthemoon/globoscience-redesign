@@ -278,42 +278,6 @@ export default function RegulatoryIntro({ onReveal, onComplete }: RegulatoryIntr
           No precedent. One clear path.
         </motion.p>
 
-        <div className="absolute left-6 top-7 sm:left-10 sm:top-9">
-          <motion.p
-            className="technical-label mb-2 text-mineral"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 0.75, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.55 }}
-          >
-            Regulatory pathway analysis
-          </motion.p>
-          <motion.p
-            className="m-0 text-[0.6rem] text-white/28"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25 }}
-          >
-            Global signal / GS-01
-          </motion.p>
-        </div>
-
-        <motion.div
-          className="absolute bottom-16 left-6 sm:bottom-10 sm:left-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.45 }}
-        >
-          <p className="mb-2 text-[0.58rem] tracking-[0.06em] text-white/30">Complexity detected</p>
-          <div className="h-px w-36 bg-white/15">
-            <motion.div
-              className="h-px bg-brand"
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 2.45, delay: 0.92, ease: [0.45, 0, 0.15, 1] }}
-            />
-          </div>
-        </motion.div>
-
         <motion.div
           className="absolute right-6 top-[16%] text-right sm:right-10 sm:top-9"
           initial={{ opacity: 0 }}

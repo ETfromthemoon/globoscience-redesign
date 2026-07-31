@@ -109,16 +109,7 @@ export default function Hero() {
         >
           <div className="absolute h-[540px] w-[540px] rounded-full border border-white/[0.07]" />
           <div className="absolute h-[430px] w-[430px] rounded-full border border-dashed border-brand/20" />
-          <div className="technical-label absolute left-2 top-[18%] font-mono leading-[1.7] text-white/28">
-            Signal / 01<br />
-            Pathway active<br />
-            42.3601° N
-          </div>
           <MolecularOrb />
-          <div className="absolute bottom-[13%] right-2 border-l border-brand pl-4">
-            <span className="technical-label block text-white/52">Global network</span>
-            <span className="mt-1 block text-[0.58rem] text-brand">Active / 07 offices</span>
-          </div>
         </motion.div>
       </div>
 

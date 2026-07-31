@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const LINKS = [
   { label: "About", href: "#about" },
   { label: "Expertise", href: "#expertise" },
@@ -11,9 +13,14 @@ export default function Footer() {
       <div className="shell relative z-10">
         <div className="grid gap-14 border-b border-white/10 pb-14 md:grid-cols-[1.3fr_0.7fr_0.7fr]">
           <div>
-            <div className="mb-6 flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center border border-brand text-brand">●</span>
-              <span className="text-sm font-extrabold tracking-[-0.03em]">GLOBO<span className="font-medium text-white/40">SCIENCE</span></span>
+            <div className="mb-8 inline-flex bg-[#f7f3f5] px-4 py-3">
+              <Image
+                src="/assets/glob-logo.png"
+                alt="GloboScience"
+                width={2560}
+                height={492}
+                className="h-auto w-[210px]"
+              />
             </div>
             <p className="display-serif max-w-[11ch] text-[clamp(2.3rem,4vw,4rem)] leading-[0.92] text-[#f1efe7]">
               Science becomes direction.

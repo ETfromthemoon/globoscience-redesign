@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
@@ -9,32 +10,24 @@ const NAV_ITEMS = [
   { label: "Global", href: "#locations" },
 ];
 
-function BrandMark({ dark = false }: { dark?: boolean }) {
+function BrandMark({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-        <circle cx="15" cy="15" r="13" fill="none" stroke="#f0444c" strokeWidth="1" />
-        <circle cx="15" cy="15" r="4" fill="#f0444c" />
-        <path d="M15 2v9M15 19v9M2 15h9M19 15h9" stroke="#f0444c" strokeWidth="1" />
-      </svg>
-      <span className={`text-sm font-extrabold tracking-[-0.03em] ${dark ? "text-text-primary" : "text-white"}`}>
-        GLOBO<span className="font-medium opacity-55">SCIENCE</span>
-      </span>
+    <span className={onDark ? "inline-flex bg-[#f7f3f5] px-3 py-2" : "inline-flex"}>
+      <Image
+        src="/assets/glob-logo.png"
+        alt="GloboScience"
+        width={2560}
+        height={492}
+        priority
+        className="h-auto w-[168px] sm:w-[188px]"
+      />
     </span>
   );
 }
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const sections = NAV_ITEMS
@@ -55,10 +48,10 @@ export default function Header() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "glass-nav py-3" : "py-6"}`}>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#131443]/10 bg-[#f7f3f5]/95 py-3 backdrop-blur-xl">
         <div className="shell flex items-center justify-between">
           <a href="#" aria-label="GloboScience home">
-            <BrandMark dark={scrolled} />
+            <BrandMark />
           </a>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
@@ -72,16 +65,14 @@ export default function Header() {
                   className={`text-[0.7rem] font-semibold tracking-[0.055em] transition-colors ${
                     active
                       ? "text-brand"
-                      : scrolled
-                        ? "text-text-primary/55 hover:text-text-primary"
-                        : "text-white/48 hover:text-white"
+                      : "text-[#131443]/58 hover:text-[#131443]"
                   }`}
                 >
                   {label}
                 </a>
               );
             })}
-            <a href="#contact" className={`btn-primary !min-h-11 ${scrolled ? "" : "btn-on-dark"}`}>
+            <a href="#contact" className="btn-primary !min-h-11">
               Strategic briefing
               <span aria-hidden="true">↗</span>
             </a>
@@ -90,14 +81,12 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className={`flex h-11 w-11 flex-col items-center justify-center gap-[5px] border lg:hidden ${
-              scrolled ? "border-ink/15" : "border-white/18"
-            }`}
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-[#131443]/18 lg:hidden"
             aria-label="Open menu"
             aria-expanded={menuOpen}
           >
-            <span className={`h-px w-5 ${scrolled ? "bg-ink" : "bg-white"}`} />
-            <span className={`h-px w-5 ${scrolled ? "bg-ink" : "bg-white"}`} />
+            <span className="h-px w-5 bg-[#131443]" />
+            <span className="h-px w-5 bg-[#131443]" />
           </button>
         </div>
       </header>
@@ -106,7 +95,7 @@ export default function Header() {
         <div className="hairline-grid absolute inset-0 opacity-50" />
         <div className="shell relative flex h-full flex-col py-6">
           <div className="flex items-center justify-between">
-            <BrandMark />
+            <BrandMark onDark />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
