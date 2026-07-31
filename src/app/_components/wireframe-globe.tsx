@@ -42,7 +42,11 @@ function projectVec(v: P3, cam: Cam, scale = 1) {
   const z0 = v.z * cosR - v.x * sinR;
   const y = v.y * cam.cosT + z0 * cam.sinT;
   const z = z0 * cam.cosT - v.y * cam.sinT;
-  return { px: CX + x * R * scale, py: CY - y * R * scale, z };
+  return {
+    px: Math.round((CX + x * R * scale) * 10000) / 10000,
+    py: Math.round((CY - y * R * scale) * 10000) / 10000,
+    z: Math.round(z * 1000000) / 1000000,
+  };
 }
 
 /** Path de una polilínea de vectores — solo tramos del hemisferio indicado */
@@ -193,29 +197,34 @@ export default function WireframeGlobe({ locations, activeIndex }: WireframeGlob
   const showArc = activeIndex !== 0;
 
   return (
-    <div ref={wrapRef}>
+    <div ref={wrapRef} className="relative z-[2] flex items-center justify-center">
       <svg
-        width={SIZE}
-        height={SIZE}
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         xmlns="http://www.w3.org/2000/svg"
-        className="overflow-visible"
+        className="h-auto w-[min(84vw,340px)] overflow-visible sm:w-[430px] lg:w-[500px]"
+        role="img"
+        aria-label={`Global office network centered on ${active.city}`}
       >
         <defs>
           <radialGradient id="wgCore" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E91F27" stopOpacity="0.12" />
-            <stop offset="60%" stopColor="#E91F27" stopOpacity="0.03" />
+            <stop offset="0%" stopColor="#EF4D48" stopOpacity="0.2" />
+            <stop offset="52%" stopColor="#EF4D48" stopOpacity="0.065" />
             <stop offset="100%" stopColor="#E91F27" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id="wgSurface" cx="36%" cy="31%" r="74%">
+            <stop offset="0%" stopColor="#EF4D48" stopOpacity="0.075" />
+            <stop offset="58%" stopColor="#07110F" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#07110F" stopOpacity="0.72" />
+          </radialGradient>
           <filter id="wgGlow">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
           <filter id="wgGlowStrong">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="blur" />
@@ -229,42 +238,42 @@ export default function WireframeGlobe({ locations, activeIndex }: WireframeGlob
         </defs>
 
         {/* Ambient glow behind sphere */}
-        <circle cx={CX} cy={CY} r={R + 30} fill="url(#wgCore)" />
+        <circle cx={CX} cy={CY} r={R + 32} fill="url(#wgCore)" />
 
         {/* Sphere outline */}
-        <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgba(233,31,39,0.18)" strokeWidth={0.8} />
-        <circle cx={CX} cy={CY} r={R - 1} fill="none" stroke="rgba(233,31,39,0.06)" strokeWidth={0.4} />
+        <circle cx={CX} cy={CY} r={R} fill="url(#wgSurface)" stroke="rgba(255,117,111,0.58)" strokeWidth={1.1} />
+        <circle cx={CX} cy={CY} r={R - 2} fill="none" stroke="rgba(199,173,131,0.14)" strokeWidth={0.45} />
 
         <g clipPath="url(#wgSphere)">
           {/* Retícula — hemisferio trasero muy tenue */}
           {MERIDIAN_VECS.map((vecs, i) => (
             <path key={`mer-b-${i}`} d={vecsPath(vecs, cam, false)} fill="none"
-              stroke="rgba(233,31,39,0.035)" strokeWidth={0.4} />
+              stroke="rgba(239,77,72,0.065)" strokeWidth={0.5} />
           ))}
           {PARALLEL_VECS.map((vecs, i) => (
             <path key={`par-b-${i}`} d={vecsPath(vecs, cam, false)} fill="none"
-              stroke="rgba(233,31,39,0.035)" strokeWidth={0.35} />
+              stroke="rgba(239,77,72,0.06)" strokeWidth={0.45} />
           ))}
           {/* Retícula frontal */}
           {MERIDIAN_VECS.map((vecs, i) => (
             <path key={`mer-f-${i}`} d={vecsPath(vecs, cam, true)} fill="none"
-              stroke="rgba(233,31,39,0.09)" strokeWidth={0.4} strokeDasharray="2 5" />
+              stroke="rgba(255,117,111,0.2)" strokeWidth={0.58} strokeDasharray="2 4.5" />
           ))}
           {PARALLEL_VECS.map((vecs, i) => (
             <path key={`par-f-${i}`} d={vecsPath(vecs, cam, true)} fill="none"
-              stroke={PARALLELS[i] === 0 ? "rgba(233,31,39,0.2)" : "rgba(233,31,39,0.08)"}
-              strokeWidth={PARALLELS[i] === 0 ? 0.6 : 0.35}
+              stroke={PARALLELS[i] === 0 ? "rgba(199,173,131,0.44)" : "rgba(255,117,111,0.18)"}
+              strokeWidth={PARALLELS[i] === 0 ? 0.8 : 0.5}
               strokeDasharray={PARALLELS[i] === 0 ? undefined : "3 6"} />
           ))}
 
           {/* Costas — la Tierra reconocible: dorso fantasma, frente definido */}
           {LAND_VECS.map((vecs, i) => (
             <path key={`land-b-${i}`} d={vecsPath(vecs, cam, false)} fill="none"
-              stroke="rgba(233,31,39,0.06)" strokeWidth={0.5} />
+              stroke="rgba(239,77,72,0.1)" strokeWidth={0.65} />
           ))}
           {LAND_VECS.map((vecs, i) => (
             <path key={`land-f-${i}`} d={vecsPath(vecs, cam, true)} fill="none"
-              stroke="rgba(233,31,39,0.34)" strokeWidth={0.7} strokeLinejoin="round" />
+              stroke="rgba(255,117,111,0.82)" strokeWidth={1.05} strokeLinejoin="round" />
           ))}
         </g>
 
@@ -274,13 +283,13 @@ export default function WireframeGlobe({ locations, activeIndex }: WireframeGlob
             key={`arc-${activeIndex}`}
             d={arcPath(hq, active, cam)}
             fill="none"
-            stroke="#E91F27"
-            strokeWidth={0.9}
+            stroke="#FF756F"
+            strokeWidth={1.45}
             strokeLinecap="round"
             strokeDasharray="4 4"
             filter="url(#wgGlow)"
             initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.45 }}
+            animate={{ pathLength: 1, opacity: 0.88 }}
             transition={{ pathLength: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.25 }, opacity: { duration: 0.3, delay: 0.25 } }}
           />
         )}
@@ -298,7 +307,7 @@ export default function WireframeGlobe({ locations, activeIndex }: WireframeGlob
               {isActive && (
                 <motion.circle
                   cx={p.px} cy={p.py} r={8}
-                  fill="none" stroke="#E91F27" strokeWidth={0.7}
+                  fill="none" stroke="#FF756F" strokeWidth={0.9}
                   filter="url(#wgGlowStrong)"
                   initial={{ opacity: 0.7, scale: 0.6 }}
                   animate={{ opacity: [0.7, 0.15, 0.7], scale: [0.6, 1.8, 0.6] }}
@@ -309,20 +318,20 @@ export default function WireframeGlobe({ locations, activeIndex }: WireframeGlob
               {/* Anillo fijo distintivo del HQ */}
               {isHq && !isActive && (
                 <circle cx={p.px} cy={p.py} r={5} fill="none"
-                  stroke="rgba(233,31,39,0.4)" strokeWidth={0.6} opacity={opacity} />
+                stroke="rgba(199,173,131,0.62)" strokeWidth={0.8} opacity={opacity} />
               )}
               <circle
                 cx={p.px} cy={p.py}
                 r={isActive ? 4 : 2.5}
-                fill="#E91F27"
+                fill={isActive ? "#FF756F" : "#EF4D48"}
                 filter={isActive ? "url(#wgGlowStrong)" : "url(#wgGlow)"}
                 opacity={isActive ? 1 : opacity}
               />
               {isActive && (
                 <motion.text
                   x={p.px + 10} y={p.py - 6}
-                  fill="#E91F27"
-                  fontSize="9"
+                  fill="#F1EFE7"
+                  fontSize="9.5"
                   fontWeight="700"
                   fontFamily="var(--font-heading)"
                   letterSpacing="0.08em"

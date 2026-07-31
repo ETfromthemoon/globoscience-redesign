@@ -743,6 +743,27 @@ select:focus-visible {
 
 .location-slide-enter { animation: slide-in 0.8s var(--ease-luxury) forwards; }
 
+.location-progress {
+  animation: location-progress 5s linear forwards;
+}
+
+.location-progress.is-paused {
+  animation-play-state: paused;
+}
+
+.office-rail {
+  scrollbar-width: none;
+}
+
+.office-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes location-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @keyframes slide-in {
   from { opacity: 0; filter: blur(8px); transform: translateX(36px); }
   to { opacity: 1; filter: blur(0); transform: translateX(0); }
