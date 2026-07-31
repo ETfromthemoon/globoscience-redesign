@@ -29,11 +29,6 @@ function DesktopField() {
       role="presentation"
     >
       <defs>
-        <radialGradient id="desktop-pathway-halo">
-          <stop offset="0" stopColor="#ef4d48" stopOpacity="0.24" />
-          <stop offset="0.34" stopColor="#ef4d48" stopOpacity="0.1" />
-          <stop offset="1" stopColor="#ef4d48" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="desktop-pathway-line" x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#f7f3f5" stopOpacity="0.55" />
           <stop offset="0.42" stopColor="#ef4d48" />
@@ -55,22 +50,12 @@ function DesktopField() {
         <path d="M945 465 C1010 524 1098 546 1188 516" />
       </g>
 
-      <path className="pathway-primary-veil" pathLength="1" d={DESKTOP_ROUTE} />
+      <path className="pathway-primary-veil" d={DESKTOP_ROUTE} />
       <path
         className="pathway-primary-line"
-        pathLength="1"
         d={DESKTOP_ROUTE}
         stroke="url(#desktop-pathway-line)"
       />
-
-      <g
-        className="pathway-beacon"
-        style={{ offsetPath: `path("${DESKTOP_ROUTE}")` }}
-      >
-        <circle r="112" fill="url(#desktop-pathway-halo)" />
-        <circle className="pathway-beacon-ring" r="18" />
-        <circle r="5.5" fill="#ef4d48" />
-      </g>
 
       <g className="pathway-stages">
         {DESKTOP_STAGES.map((stage) => (
@@ -105,11 +90,6 @@ function MobileField() {
       role="presentation"
     >
       <defs>
-        <radialGradient id="mobile-pathway-halo">
-          <stop offset="0" stopColor="#ef4d48" stopOpacity="0.26" />
-          <stop offset="0.34" stopColor="#ef4d48" stopOpacity="0.11" />
-          <stop offset="1" stopColor="#ef4d48" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="mobile-pathway-line" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="#f7f3f5" stopOpacity="0.55" />
           <stop offset="0.42" stopColor="#ef4d48" />
@@ -128,22 +108,12 @@ function MobileField() {
         <path d="M300 420 C240 392 214 340 198 286" />
       </g>
 
-      <path className="pathway-primary-veil" pathLength="1" d={MOBILE_ROUTE} />
+      <path className="pathway-primary-veil" d={MOBILE_ROUTE} />
       <path
         className="pathway-primary-line"
-        pathLength="1"
         d={MOBILE_ROUTE}
         stroke="url(#mobile-pathway-line)"
       />
-
-      <g
-        className="pathway-beacon"
-        style={{ offsetPath: `path("${MOBILE_ROUTE}")` }}
-      >
-        <circle r="72" fill="url(#mobile-pathway-halo)" />
-        <circle className="pathway-beacon-ring" r="14" />
-        <circle r="4.5" fill="#ef4d48" />
-      </g>
 
       <g className="pathway-stages pathway-stages-mobile">
         {MOBILE_STAGES.map((stage) => (
@@ -168,6 +138,8 @@ export default function RegulatoryPathwayField({
     >
       <DesktopField />
       <MobileField />
+      <span className="pathway-beacon pathway-beacon-desktop hidden sm:block" />
+      <span className="pathway-beacon pathway-beacon-mobile sm:hidden" />
     </div>
   );
 }
