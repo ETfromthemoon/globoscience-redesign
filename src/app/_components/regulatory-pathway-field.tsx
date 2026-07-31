@@ -1,8 +1,22 @@
 const DESKTOP_ROUTE =
   "M-40 760 C130 742 220 688 330 620 C448 548 486 442 620 410 C758 378 820 510 945 465 C1080 416 1094 286 1220 242 C1312 210 1384 158 1480 88";
 
+const DESKTOP_SEGMENTS = [
+  "M-40 760 C130 742 220 688 330 620 C448 548 486 442 620 410",
+  "M620 410 C758 378 820 510 945 465",
+  "M945 465 C1080 416 1094 286 1220 242",
+  "M1220 242 C1312 210 1384 158 1480 88",
+];
+
 const MOBILE_ROUTE =
   "M378 884 C358 790 394 710 355 635 C318 558 376 492 348 420 C318 342 370 278 340 208 C316 151 358 92 326 -44";
+
+const MOBILE_SEGMENTS = [
+  "M378 884 C358 790 394 710 355 635",
+  "M355 635 C318 558 376 492 348 420",
+  "M348 420 C318 342 370 278 340 208",
+  "M340 208 C316 151 358 92 326 -44",
+];
 
 const DESKTOP_STAGES = [
   { x: 620, y: 410, label: "Clinical", anchor: "start" as const },
@@ -29,10 +43,10 @@ function DesktopField() {
       role="presentation"
     >
       <defs>
-        <linearGradient id="desktop-pathway-line" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#f7f3f5" stopOpacity="0.55" />
-          <stop offset="0.42" stopColor="#ef4d48" />
-          <stop offset="1" stopColor="#ff756f" />
+        <linearGradient id="desktop-pathway-flow" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#d8e3df" />
+          <stop offset="0.38" stopColor="#ef4d48" />
+          <stop offset="1" stopColor="#ff8b84" />
         </linearGradient>
       </defs>
 
@@ -51,15 +65,22 @@ function DesktopField() {
       </g>
 
       <path className="pathway-primary-veil" d={DESKTOP_ROUTE} />
-      <path
-        className="pathway-primary-line"
-        d={DESKTOP_ROUTE}
-        stroke="url(#desktop-pathway-line)"
-      />
+      <path className="pathway-primary-line" d={DESKTOP_ROUTE} />
+      <g className="pathway-flow" stroke="url(#desktop-pathway-flow)">
+        {DESKTOP_SEGMENTS.map((segment, index) => (
+          <path
+            className={`pathway-flow-segment pathway-flow-segment-${index + 1}`}
+            d={segment}
+            key={segment}
+            pathLength="1"
+          />
+        ))}
+      </g>
 
       <g className="pathway-stages">
-        {DESKTOP_STAGES.map((stage) => (
-          <g key={stage.label}>
+        {DESKTOP_STAGES.map((stage, index) => (
+          <g className={`pathway-stage pathway-stage-${index + 1}`} key={stage.label}>
+            <circle className="pathway-stage-signal" cx={stage.x} cy={stage.y} r="20" />
             <circle cx={stage.x} cy={stage.y} r="4.5" />
             <line
               x1={stage.x}
@@ -90,10 +111,10 @@ function MobileField() {
       role="presentation"
     >
       <defs>
-        <linearGradient id="mobile-pathway-line" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#f7f3f5" stopOpacity="0.55" />
-          <stop offset="0.42" stopColor="#ef4d48" />
-          <stop offset="1" stopColor="#ff756f" />
+        <linearGradient id="mobile-pathway-flow" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#d8e3df" />
+          <stop offset="0.38" stopColor="#ef4d48" />
+          <stop offset="1" stopColor="#ff8b84" />
         </linearGradient>
       </defs>
 
@@ -109,15 +130,25 @@ function MobileField() {
       </g>
 
       <path className="pathway-primary-veil" d={MOBILE_ROUTE} />
-      <path
-        className="pathway-primary-line"
-        d={MOBILE_ROUTE}
-        stroke="url(#mobile-pathway-line)"
-      />
+      <path className="pathway-primary-line" d={MOBILE_ROUTE} />
+      <g className="pathway-flow" stroke="url(#mobile-pathway-flow)">
+        {MOBILE_SEGMENTS.map((segment, index) => (
+          <path
+            className={`pathway-flow-segment pathway-flow-segment-${index + 1}`}
+            d={segment}
+            key={segment}
+            pathLength="1"
+          />
+        ))}
+      </g>
 
       <g className="pathway-stages pathway-stages-mobile">
-        {MOBILE_STAGES.map((stage) => (
-          <g key={`${stage.x}-${stage.y}`}>
+        {MOBILE_STAGES.map((stage, index) => (
+          <g
+            className={`pathway-stage pathway-stage-${index + 1}`}
+            key={`${stage.x}-${stage.y}`}
+          >
+            <circle className="pathway-stage-signal" cx={stage.x} cy={stage.y} r="17" />
             <circle cx={stage.x} cy={stage.y} r="4" />
           </g>
         ))}
@@ -136,10 +167,9 @@ export default function RegulatoryPathwayField({
       }`}
       aria-hidden="true"
     >
+      <span className="pathway-resolution" />
       <DesktopField />
       <MobileField />
-      <span className="pathway-beacon pathway-beacon-desktop hidden sm:block" />
-      <span className="pathway-beacon pathway-beacon-mobile sm:hidden" />
     </div>
   );
 }

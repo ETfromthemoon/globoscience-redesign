@@ -323,7 +323,8 @@ select:focus-visible {
 .pathway-alternatives path,
 .pathway-branch-fragments path,
 .pathway-primary-line,
-.pathway-primary-veil {
+.pathway-primary-veil,
+.pathway-flow-segment {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
@@ -332,7 +333,7 @@ select:focus-visible {
   stroke: #f7f3f5;
   stroke-width: 0.8;
   stroke-dasharray: 0.055 0.035;
-  opacity: 0.12;
+  opacity: 0.16;
 }
 
 .pathway-alternatives path:nth-child(2),
@@ -344,84 +345,200 @@ select:focus-visible {
   stroke: #ef4d48;
   stroke-width: 1;
   stroke-dasharray: 0.06 0.04;
-  opacity: 0.11;
+  opacity: 0.16;
 }
 
 .pathway-primary-veil,
-.pathway-primary-line {
+.pathway-primary-line,
+.pathway-flow-segment {
   stroke-linecap: round;
 }
 
 .pathway-primary-veil {
   stroke: #ef4d48;
-  stroke-width: 24;
-  opacity: 0.08;
+  stroke-width: 18;
+  opacity: 0.055;
 }
 
 .pathway-primary-line {
-  stroke-width: 2.2;
-  opacity: 0.92;
+  stroke: #d8e3df;
+  stroke-width: 1;
+  opacity: 0.25;
 }
 
-.pathway-beacon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 10rem;
-  height: 10rem;
-  margin-top: -5rem;
-  margin-left: -5rem;
-  border-radius: 999px;
-  background: radial-gradient(
-    circle,
-    rgba(239, 77, 72, 0.3) 0,
-    rgba(239, 77, 72, 0.12) 22%,
-    rgba(239, 77, 72, 0) 70%
-  );
+.pathway-flow-segment {
+  stroke-width: 2.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   opacity: 0;
-  animation-duration: 8.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-play-state: paused;
-  will-change: transform, opacity;
 }
 
-.pathway-beacon::before,
-.pathway-beacon::after {
+.pathway-resolution {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  content: "";
-  border-radius: 999px;
-  transform: translate3d(-50%, -50%, 0);
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(239, 77, 72, 0.2) 0,
+      rgba(239, 77, 72, 0.07) 24%,
+      transparent 53%
+    ),
+    linear-gradient(
+      112deg,
+      transparent 28%,
+      rgba(239, 77, 72, 0.055) 67%,
+      rgba(239, 77, 72, 0.13) 100%
+    );
+  opacity: 0;
+  transform: scale(0.98);
+  transform-origin: 82% 24%;
 }
 
-.pathway-beacon::before {
-  width: 0.68rem;
-  height: 0.68rem;
-  background: #ef4d48;
-  box-shadow: 0 0 1.2rem rgba(239, 77, 72, 0.72);
+.pathway-stage-signal {
+  fill: none !important;
+  stroke: #ff756f !important;
+  stroke-width: 1 !important;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.pathway-beacon::after {
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid rgba(239, 77, 72, 0.62);
+.pathway-field.is-active .pathway-flow-segment,
+.pathway-field.is-active .pathway-stage-signal,
+.pathway-field.is-active .pathway-resolution,
+.pathway-field.is-active .pathway-alternatives,
+.pathway-field.is-active .pathway-branch-fragments {
+  animation-duration: 8s;
+  animation-timing-function: var(--ease-luxury);
+  animation-iteration-count: infinite;
 }
 
-.pathway-beacon-desktop {
-  animation-name: pathway-beacon-desktop;
+.pathway-field.is-active .pathway-flow-segment-1 {
+  animation-name: pathway-flow-1;
 }
 
-.pathway-beacon-mobile {
-  width: 7rem;
-  height: 7rem;
-  margin-top: -3.5rem;
-  margin-left: -3.5rem;
-  animation-name: pathway-beacon-mobile;
+.pathway-field.is-active .pathway-flow-segment-2 {
+  animation-name: pathway-flow-2;
 }
 
-.pathway-stages circle {
+.pathway-field.is-active .pathway-flow-segment-3 {
+  animation-name: pathway-flow-3;
+}
+
+.pathway-field.is-active .pathway-flow-segment-4 {
+  animation-name: pathway-flow-4;
+}
+
+.pathway-field.is-active .pathway-stage-1 .pathway-stage-signal {
+  animation-name: pathway-stage-1;
+}
+
+.pathway-field.is-active .pathway-stage-2 .pathway-stage-signal {
+  animation-name: pathway-stage-2;
+}
+
+.pathway-field.is-active .pathway-stage-3 .pathway-stage-signal {
+  animation-name: pathway-stage-3;
+}
+
+.pathway-field.is-active .pathway-resolution {
+  animation-name: pathway-resolution;
+}
+
+.pathway-field.is-active .pathway-alternatives {
+  animation-name: pathway-alternatives-resolve;
+}
+
+.pathway-field.is-active .pathway-branch-fragments {
+  animation-name: pathway-branches-resolve;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pathway-flow-1 {
+  0%, 5% { stroke-dashoffset: 1; opacity: 0; }
+  9% { opacity: 1; }
+  28%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pathway-flow-2 {
+  0%, 23% { stroke-dashoffset: 1; opacity: 0; }
+  27% { opacity: 1; }
+  47%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pathway-flow-3 {
+  0%, 42% { stroke-dashoffset: 1; opacity: 0; }
+  46% { opacity: 1; }
+  66%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pathway-flow-4 {
+  0%, 61% { stroke-dashoffset: 1; opacity: 0; }
+  65% { opacity: 1; }
+  78%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes pathway-stage-1 {
+  0%, 24% { opacity: 0; transform: scale(0.3); }
+  29% { opacity: 0.8; }
+  36%, 100% { opacity: 0; transform: scale(1.8); }
+}
+
+@keyframes pathway-stage-2 {
+  0%, 43% { opacity: 0; transform: scale(0.3); }
+  48% { opacity: 0.8; }
+  55%, 100% { opacity: 0; transform: scale(1.8); }
+}
+
+@keyframes pathway-stage-3 {
+  0%, 62% { opacity: 0; transform: scale(0.3); }
+  67% { opacity: 0.9; }
+  75%, 100% { opacity: 0; transform: scale(2.2); }
+}
+
+@keyframes pathway-resolution {
+  0%, 63% { opacity: 0; transform: scale(0.98); }
+  74% { opacity: 1; transform: scale(1); }
+  86% { opacity: 0.5; transform: scale(1.015); }
+  96%, 100% { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes pathway-alternatives-resolve {
+  0%, 12% { opacity: 1; }
+  54%, 90% { opacity: 0.22; }
+  100% { opacity: 1; }
+}
+
+@keyframes pathway-branches-resolve {
+  0%, 18% { opacity: 1; transform: scale(1); }
+  62%, 90% { opacity: 0.08; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .pathway-resolution {
+    background:
+      radial-gradient(
+        circle at 87% 24%,
+        rgba(239, 77, 72, 0.2) 0,
+        rgba(239, 77, 72, 0.07) 25%,
+        transparent 56%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(239, 77, 72, 0.1) 0,
+        transparent 54%
+      );
+    transform-origin: 87% 24%;
+  }
+}
+
+.pathway-stages circle:not(.pathway-stage-signal) {
   fill: #07110f;
   stroke: #ef4d48;
   stroke-width: 1.5;
@@ -449,69 +566,10 @@ select:focus-visible {
   opacity: 0.32;
 }
 
-.pathway-field.is-active .pathway-beacon {
-  animation-play-state: running;
-}
-
-@keyframes pathway-beacon-desktop {
-  0% {
-    opacity: 0;
-    transform: translate3d(-5vw, 84vh, 0) scale(0.82);
-  }
-  7% { opacity: 1; }
-  18% {
-    transform: translate3d(18vw, 72vh, 0) scale(0.94);
-  }
-  35% {
-    transform: translate3d(42vw, 46vh, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(58vw, 48vh, 0) scale(0.96);
-  }
-  66% {
-    transform: translate3d(72vw, 49vh, 0) scale(0.94);
-  }
-  82% {
-    transform: translate3d(86vw, 27vh, 0) scale(1);
-    opacity: 1;
-  }
-  93% {
-    transform: translate3d(103vw, 10vh, 0) scale(0.9);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(103vw, 10vh, 0) scale(0.9);
-    opacity: 0;
-  }
-}
-
-@keyframes pathway-beacon-mobile {
-  0% {
-    opacity: 0;
-    transform: translate3d(97vw, 105vh, 0) scale(0.84);
-  }
-  7% { opacity: 1; }
-  22% {
-    transform: translate3d(91vw, 76vh, 0) scale(0.94);
-  }
-  40% {
-    transform: translate3d(96vw, 59vh, 0) scale(1);
-  }
-  58% {
-    transform: translate3d(89vw, 49vh, 0) scale(0.96);
-  }
-  74% {
-    transform: translate3d(92vw, 31vh, 0) scale(1);
-  }
-  92% {
-    transform: translate3d(86vw, -8vh, 0) scale(0.88);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(86vw, -8vh, 0) scale(0.88);
-    opacity: 0;
-  }
-}
+/*
+ * The route resolves through discrete regulatory stages rather than following
+ * a decorative cursor. Keeping the cycle in CSS avoids per-frame JavaScript.
+ */
 
 .editorial-link {
   position: relative;
@@ -601,16 +659,19 @@ select:focus-visible {
     opacity: 1;
   }
   .pathway-primary-line,
-  .pathway-primary-veil {
+  .pathway-primary-veil,
+  .pathway-flow-segment {
     stroke-dashoffset: 0;
   }
-  .pathway-primary-line {
+  .pathway-primary-line,
+  .pathway-flow-segment {
     opacity: 1;
   }
   .pathway-primary-veil {
     opacity: 0.08;
   }
-  .pathway-beacon {
-    display: none;
+  .pathway-resolution {
+    opacity: 0.35;
+    transform: none;
   }
 }
