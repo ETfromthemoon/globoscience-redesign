@@ -309,6 +309,192 @@ select:focus-visible {
 
 .magnetic-btn:active { transform: translateY(0) scale(0.98); }
 
+.pathway-field {
+  z-index: 1;
+  contain: layout paint;
+  opacity: 0;
+  transition: opacity 1.5s var(--ease-luxury);
+}
+
+.pathway-field.is-active {
+  opacity: 1;
+}
+
+.pathway-alternatives path,
+.pathway-branch-fragments path,
+.pathway-primary-line,
+.pathway-primary-veil {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.pathway-alternatives path {
+  stroke: #f7f3f5;
+  stroke-width: 0.8;
+  stroke-dasharray: 0.055 0.035;
+  opacity: 0.12;
+  animation: pathway-drift 22s linear infinite paused;
+}
+
+.pathway-alternatives path:nth-child(2),
+.pathway-alternatives path:nth-child(4) {
+  animation-direction: reverse;
+  animation-duration: 27s;
+  opacity: 0.08;
+}
+
+.pathway-branch-fragments path {
+  stroke: #ef4d48;
+  stroke-width: 1;
+  stroke-dasharray: 0.06 0.04;
+  opacity: 0.14;
+  animation: pathway-branch-cycle 12s ease-in-out infinite paused;
+}
+
+.pathway-primary-veil,
+.pathway-primary-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pathway-resolve 12s linear infinite paused;
+}
+
+.pathway-primary-veil {
+  stroke: #ef4d48;
+  stroke-width: 24;
+  opacity: 0;
+  animation-name: pathway-veil-resolve;
+}
+
+.pathway-primary-line {
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.pathway-beacon {
+  offset-anchor: center;
+  offset-distance: 0%;
+  opacity: 0;
+  animation: pathway-travel 12s linear infinite paused;
+  will-change: offset-distance, opacity;
+}
+
+.pathway-beacon-ring {
+  fill: none;
+  stroke: #ef4d48;
+  stroke-width: 0.8;
+}
+
+.pathway-stages circle {
+  fill: #07110f;
+  stroke: #ef4d48;
+  stroke-width: 1.5;
+}
+
+.pathway-stages line {
+  stroke: #f7f3f5;
+  stroke-width: 0.7;
+  opacity: 0.24;
+}
+
+.pathway-stages text {
+  fill: #f7f3f5;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+  opacity: 0.36;
+  text-transform: uppercase;
+}
+
+.pathway-stages-mobile text {
+  font-size: 8px;
+  letter-spacing: 1px;
+  opacity: 0.32;
+}
+
+.pathway-field.is-active .pathway-alternatives path,
+.pathway-field.is-active .pathway-branch-fragments path,
+.pathway-field.is-active .pathway-primary-line,
+.pathway-field.is-active .pathway-primary-veil,
+.pathway-field.is-active .pathway-beacon {
+  animation-play-state: running;
+}
+
+@keyframes pathway-drift {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes pathway-resolve {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  14% { opacity: 1; }
+  72% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 0.86;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes pathway-veil-resolve {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  14% { opacity: 0.1; }
+  72% {
+    stroke-dashoffset: 0;
+    opacity: 0.1;
+  }
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 0.06;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes pathway-travel {
+  0%,
+  9% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  14% { opacity: 1; }
+  72% {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+  92% {
+    offset-distance: 100%;
+    opacity: 0.76;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pathway-branch-cycle {
+  0%,
+  18% { opacity: 0.05; }
+  42% { opacity: 0.2; }
+  70% { opacity: 0.08; }
+  100% { opacity: 0.05; }
+}
+
 .editorial-link {
   position: relative;
   display: inline-flex;
@@ -392,5 +578,21 @@ select:focus-visible {
     opacity: 1;
     filter: none;
     transform: none;
+  }
+  .pathway-field {
+    opacity: 1;
+  }
+  .pathway-primary-line,
+  .pathway-primary-veil {
+    stroke-dashoffset: 0;
+  }
+  .pathway-primary-line {
+    opacity: 1;
+  }
+  .pathway-primary-veil {
+    opacity: 0.08;
+  }
+  .pathway-beacon {
+    display: none;
   }
 }

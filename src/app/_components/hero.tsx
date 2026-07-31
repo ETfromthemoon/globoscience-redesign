@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import MolecularOrb from "./molecular-orb";
+import RegulatoryPathwayField from "./regulatory-pathway-field";
 import RegulatoryIntro from "./regulatory-intro";
 
 const METRICS = [
@@ -45,10 +45,11 @@ export default function Hero() {
 
       <section className="grain relative min-h-[100svh] overflow-hidden bg-ink text-white">
         <div className="hairline-grid pointer-events-none absolute inset-0 opacity-55" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_42%,rgba(240,68,76,0.12),transparent_28%),radial-gradient(circle_at_16%_110%,rgba(199,173,131,0.1),transparent_35%)]" />
+        <RegulatoryPathwayField active={isHeroRevealed} />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,17,15,0.96)_0%,rgba(7,17,15,0.82)_32%,rgba(7,17,15,0.38)_58%,rgba(7,17,15,0.04)_100%)] sm:bg-[linear-gradient(90deg,rgba(7,17,15,0.97)_0%,rgba(7,17,15,0.86)_35%,rgba(7,17,15,0.28)_64%,rgba(7,17,15,0.02)_100%)]" />
         <div className="pointer-events-none absolute left-[7%] top-0 h-full w-px bg-gradient-to-b from-transparent via-white/10 to-transparent" />
 
-        <div className="shell relative z-10 grid min-h-[100svh] items-center gap-10 pb-10 pt-32 lg:grid-cols-[1.08fr_0.92fr] lg:pb-8">
+        <div className="shell relative z-10 flex min-h-[100svh] items-center pb-10 pt-32 lg:pb-8">
           <div className="relative z-10 max-w-[760px]">
           <motion.div
             {...reveal}
@@ -100,17 +101,6 @@ export default function Hero() {
             </a>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.88 }}
-          animate={isHeroRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: reduceMotion ? 1 : 0.88 }}
-          transition={{ duration: 1.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative hidden min-h-[620px] items-center justify-center lg:flex"
-        >
-          <div className="absolute h-[540px] w-[540px] rounded-full border border-white/[0.07]" />
-          <div className="absolute h-[430px] w-[430px] rounded-full border border-dashed border-brand/20" />
-          <MolecularOrb />
-        </motion.div>
       </div>
 
       <motion.div
