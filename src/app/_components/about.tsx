@@ -1,79 +1,97 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import ParallaxPhoto from "./parallax-photo";
-import MetricMorph from "./metric-morph";
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+
+const PRINCIPLES = [
+  { number: "01", title: "See the whole system", copy: "Scientific, clinical, commercial, and regulatory realities considered as one." },
+  { number: "02", title: "Create the pathway", copy: "Strategies designed for complex products when precedent does not exist." },
+  { number: "03", title: "Move with precision", copy: "Decisions aligned across teams, agencies, and markets from the beginning." },
+];
 
 export default function About() {
-  const ref = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLDivElement>(null);
+  const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } },
-      { threshold: 0.12 }
+    const element = revealRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && entry.target.classList.add("is-visible"),
+      { threshold: 0.12 },
     );
-    [ref.current, imgRef.current].forEach((el) => { if (el) obs.observe(el); });
-    return () => obs.disconnect();
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section id="about" className="section-pad relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-molecular opacity-30" />
-
-      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
-        <div className="grid items-center gap-24 lg:grid-cols-2">
-          <div ref={ref} className="scroll-reveal">
-            <span className="eyebrow mb-4">
-              Who We Are
-            </span>
-            <h2 className="heading-2 mb-8">
-              The strategic regulatory{" "}
-              <span className="whitespace-nowrap text-brand">problem solver</span>{" "}
-              and product development partner of&nbsp;choice
-            </h2>
-            <p className="mb-5 leading-relaxed text-[0.9375rem] text-text-body text-pretty">
-              We are a collective of thought leaders — former regulators,
-              prescribers, and sponsors — who have been there and done that. Our
-              direct access to a network of key opinion leaders, regulators, and
-              executives enables success outcomes for our clients.
+    <section id="about" className="relative overflow-hidden bg-bg-primary">
+      <div className="shell grid border-x border-ink/[0.07] lg:grid-cols-[0.72fr_1.28fr]">
+        <aside className="relative border-b border-ink/[0.07] px-6 py-16 lg:border-b-0 lg:border-r lg:px-10 lg:py-28">
+          <div className="lg:sticky lg:top-32">
+            <span className="eyebrow mb-8">Our perspective</span>
+            <p className="display-serif max-w-[10ch] text-[clamp(2.6rem,4.4vw,4.7rem)] leading-[0.94] text-text-primary">
+              Complex therapies need more than a roadmap.
             </p>
-            <p className="mb-10 leading-relaxed text-[0.9375rem] text-text-body text-pretty">
-              From the laboratory to the approved product label, our expertise and
-              influence extends globally.
+            <p className="mt-8 max-w-[300px] text-sm leading-relaxed text-text-body">
+              They need experienced judgment at the precise moment it matters.
             </p>
-
-            <blockquote className="relative rounded-sm border border-[#2B161B]/10 border-l-[3px] border-l-brand bg-white/75 p-8 shadow-[0_10px_34px_-10px_rgba(43,22,27,0.14)] backdrop-blur-sm">
-              <svg className="mb-4 text-brand/30" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M10 11H6V7h4V3H3v12h7v-4zm8 0h-4V7h4V3h-7v12h7v-4z" />
-              </svg>
-              <p className="text-sm leading-relaxed text-text-primary/75">
-                &ldquo;GloboScience is the regulatory problem solver and product
-                development consulting partner of choice.&rdquo;
-              </p>
-              <footer className="mt-4 text-sm font-semibold text-text-primary">
-                Lorna L. Langdon{" "}
-                <span className="font-normal text-text-muted">— Chairwoman</span>
-              </footer>
-            </blockquote>
           </div>
+        </aside>
 
-          <div ref={imgRef} className="scroll-reveal relative">
-            <div className="relative overflow-hidden rounded-sm border border-[#2B161B]/10 bg-white/80 p-3 shadow-[0_10px_34px_-10px_rgba(43,22,27,0.14)] backdrop-blur-sm">
-              <ParallaxPhoto
-                src="/assets/Scientist-PNG.png"
-                alt="Scientific visualization"
-                className="rounded-[2px]"
-              />
+        <div className="px-6 py-16 lg:px-16 lg:py-28">
+          <div ref={revealRef} className="scroll-reveal">
+            <p className="mb-14 max-w-[850px] text-[clamp(1.65rem,3.15vw,3rem)] font-medium leading-[1.3] tracking-[-0.04em] text-text-primary">
+              GloboScience brings former regulators, prescribers, sponsors, and
+              scientific leaders to one table, transforming uncertainty into{" "}
+              <span className="text-brand">a defensible path forward.</span>
+            </p>
+
+            <div className="relative mb-16 overflow-hidden border border-ink/10 bg-ink">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(240,68,76,0.2),transparent_32%)]" />
+              <div className="grid min-h-[430px] lg:grid-cols-[0.9fr_1.1fr]">
+                <div className="relative z-10 flex flex-col justify-between p-8 lg:p-10">
+                  <span className="technical-label text-mineral">
+                    Collective intelligence
+                  </span>
+                  <blockquote className="m-0">
+                    <p className="display-serif mb-6 text-[clamp(2rem,3.2vw,3.5rem)] leading-[0.98] text-[#f1efe7]">
+                      “We create clarity where no precedent or guidance exists.”
+                    </p>
+                    <footer className="text-[0.68rem] font-medium tracking-[0.04em] text-white/38">
+                      Lorna L. Langdon · Chairwoman
+                    </footer>
+                  </blockquote>
+                </div>
+                <div className="relative min-h-[310px] overflow-hidden">
+                  <div className="absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-ink to-transparent lg:hidden" />
+                  <Image
+                    src="/assets/Scientist-PNG.png"
+                    alt="Scientists collaborating in a laboratory"
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-contain object-bottom opacity-90 grayscale-[0.18]"
+                  />
+                </div>
+              </div>
             </div>
-            <div className="pointer-events-none absolute -top-4 -right-4 -bottom-4 -left-4 rounded-md border-2 border-brand/8" />
-            <div className="pointer-events-none absolute -top-6 -right-6 -bottom-6 -left-6 rounded-lg border border-brand/5" />
-          </div>
-        </div>
 
-        {/* Metrics — franja con morph de dígitos */}
-        <div className="mx-auto mt-20 max-w-[420px]">
-          <MetricMorph />
+            <div className="grid border-t border-ink/12 md:grid-cols-3">
+              {PRINCIPLES.map((principle, index) => (
+                <article
+                  key={principle.number}
+                  className={`py-8 md:px-7 ${index > 0 ? "border-t border-ink/12 md:border-l md:border-t-0" : ""}`}
+                >
+                  <span className="mb-12 block text-[0.58rem] font-bold tracking-[0.18em] text-brand">
+                    {principle.number}
+                  </span>
+                  <h3 className="mb-3 text-base font-bold tracking-[-0.02em] text-text-primary">
+                    {principle.title}
+                  </h3>
+                  <p className="m-0 text-sm leading-relaxed text-text-body">{principle.copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

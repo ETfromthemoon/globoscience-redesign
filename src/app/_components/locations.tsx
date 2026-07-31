@@ -1,214 +1,274 @@
 "use client";
 
-import { useRef, useEffect, useState, useCallback } from "react";
-import { motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { LOCATIONS } from "./locations-data";
 import WireframeGlobe from "./wireframe-globe";
 
 export default function Locations() {
+  const reduceMotion = useReducedMotion();
   const headerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
   const [slideKey, setSlideKey] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const goTo = useCallback((index: number) => {
-    setSlideKey((k) => k + 1);
+  const isPaused = !autoPlay || isHovering || Boolean(reduceMotion);
+
+  const advance = useCallback(() => {
+    setSlideKey((key) => key + 1);
+    setActive((current) => (current + 1) % LOCATIONS.length);
+  }, []);
+
+  function selectOffice(index: number) {
+    setAutoPlay(false);
+    setSlideKey((key) => key + 1);
     setActive(index);
-  }, []);
+  }
 
-  const next = useCallback(() => {
-    setSlideKey((k) => k + 1);
-    setActive((cur) => (cur + 1) % LOCATIONS.length);
-  }, []);
+  function showPrevious() {
+    setAutoPlay(false);
+    setSlideKey((key) => key + 1);
+    setActive((current) => (current - 1 + LOCATIONS.length) % LOCATIONS.length);
+  }
 
-  const prev = useCallback(() => {
-    setSlideKey((k) => k + 1);
-    setActive((cur) => (cur - 1 + LOCATIONS.length) % LOCATIONS.length);
-  }, []);
+  function showNext() {
+    setAutoPlay(false);
+    advance();
+  }
 
-  /* Preload de todas las fotos — evita el flash al cambiar de slide */
   useEffect(() => {
-    LOCATIONS.forEach((l) => {
-      const img = new Image();
-      img.src = l.photo;
+    LOCATIONS.forEach((location) => {
+      const image = new Image();
+      image.src = location.photo;
     });
   }, []);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
+    const element = headerRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
       },
       { threshold: 0.15 },
     );
-    if (headerRef.current) obs.observe(headerRef.current);
-    return () => obs.disconnect();
+    observer.observe(element);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (isPaused) return;
-    intervalRef.current = setInterval(next, 5000);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [isPaused, next]);
+    const interval = window.setInterval(advance, 5000);
+    return () => window.clearInterval(interval);
+  }, [advance, isPaused]);
 
-  const loc = LOCATIONS[active];
+  const location = LOCATIONS[active];
+  const phoneHref = `tel:${location.phone.replace(/[^\d+]/g, "")}`;
 
   return (
     <section
       id="locations"
-      className="section-pad relative overflow-hidden bg-bg-alt"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      className="section-pad relative scroll-mt-[68px] overflow-hidden bg-ink text-white"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
     >
-      <div className="pointer-events-none absolute inset-0 bg-molecular opacity-[0.04]" />
+      <div className="hairline-grid pointer-events-none absolute inset-0 opacity-55" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_26%_58%,rgba(239,77,72,0.12),transparent_34%),radial-gradient(circle_at_82%_42%,rgba(199,173,131,0.055),transparent_28%)]" />
 
-      <div className="relative z-10 mx-auto max-w-[1200px] px-6">
-        {/* ── Full-width title ── */}
-        <div ref={headerRef} className="scroll-reveal mb-16 text-center">
-          <span className="eyebrow mb-3">
-            Global Presence
-          </span>
-          <h2 className="heading-2 mb-4">
-            Serving clients across{" "}
-            <span className="text-brand">100+</span> countries
-          </h2>
-          <p className="mx-auto max-w-[520px] text-base text-text-body">
-            Our expertise extends globally with offices on four continents.
-          </p>
+      <div className="shell relative z-10">
+        <div
+          ref={headerRef}
+          className="scroll-reveal mb-14 grid items-end gap-8 border-b border-white/10 pb-10 text-left lg:mb-16 lg:grid-cols-[1.2fr_0.8fr]"
+        >
+          <div>
+            <span className="eyebrow mb-6">Global Presence</span>
+            <h2 className="display-serif mb-0 max-w-[13ch] text-[clamp(3.4rem,6vw,6.5rem)] leading-[0.88] text-[#f1efe7]">
+              Expertise without{" "}
+              <em className="font-normal text-brand">borders.</em>
+            </h2>
+          </div>
+          <div className="lg:justify-self-end">
+            <p className="mb-6 max-w-[490px] text-base leading-[1.8] text-white/58">
+              Seven offices, four continents and regulatory experience extending
+              across more than 100 markets.
+            </p>
+            <div className="flex items-baseline gap-4 border-l border-brand pl-5">
+              <span className="display-serif text-5xl text-mineral">100+</span>
+              <span className="technical-label max-w-[120px] leading-[1.45] text-white/38">
+                countries served
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* ── 50/50 Carousel + Globe ── */}
-        <div className="flex flex-col-reverse items-center gap-10 lg:flex-row lg:items-stretch lg:gap-8">
-          {/* Left: Carousel slider (50%) */}
-          <div className="w-full lg:w-1/2">
-            <div className="relative mx-auto w-full max-w-[560px]">
-              <div
-                key={slideKey}
-                className="location-slide-enter group relative overflow-hidden rounded-lg"
-                style={{ minHeight: 380 }}
-              >
-                {/* Photo background */}
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] group-hover:scale-105"
-                  style={{ backgroundImage: `url(${loc.photo})` }}
-                />
-                {/* Dark gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
-                {/* Red accent gradient */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/10 via-transparent to-transparent" />
-                {/* Hexgrid pattern */}
-                <div className="pointer-events-none absolute inset-0 bg-hexgrid opacity-[0.06]" />
+        <div className="overflow-hidden border border-white/10 bg-[#091713]/92 shadow-[0_34px_100px_rgba(0,0,0,0.32)]">
+          <div className="grid lg:grid-cols-[1.38fr_1fr]">
+            <div className="relative flex min-h-[500px] items-center justify-center overflow-hidden border-b border-white/10 px-4 py-12 sm:min-h-[580px] lg:min-h-[650px] lg:border-b-0 lg:border-r lg:px-8">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,77,72,0.105),rgba(239,77,72,0.025)_37%,transparent_67%)]" />
+              <div className="pointer-events-none absolute left-8 top-8 z-10">
+                <p className="technical-label mb-2 text-white/34">Active network</p>
+                <p className="m-0 text-xs tracking-[0.08em] text-brand">
+                  Boston HQ → {location.city}
+                </p>
+              </div>
 
-                {/* Content */}
-                <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-end px-8 pb-10 pt-24 md:px-10 md:pb-12">
-                  <div key={slideKey + "-info"} className="location-info-reveal">
-                    {/* Region */}
-                    <p className="mb-2 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-brand/80">
-                      {loc.region}
-                    </p>
-                    {/* City */}
-                    <h3 className="mb-4 font-heading text-[clamp(2rem,3.5vw,2.8rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
-                      {loc.city}
-                    </h3>
-                    {/* Address */}
-                    <p className="mb-3 max-w-[440px] text-[0.85rem] leading-relaxed text-white/65">
-                      {loc.addr}
-                    </p>
-                    {/* Phone */}
-                    <p className="text-[0.9rem] font-semibold tracking-wide text-brand/90">
-                      {loc.phone}
-                    </p>
+              <div className="relative flex items-center justify-center">
+                <motion.div
+                  className="pointer-events-none absolute h-[min(94vw,540px)] w-[min(94vw,540px)] rounded-full border border-brand/10 sm:h-[540px] sm:w-[540px]"
+                  animate={reduceMotion ? undefined : { rotate: 360 }}
+                  transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+                >
+                  <span className="absolute left-1/2 top-[-3px] h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_16px_rgba(239,77,72,0.9)]" />
+                </motion.div>
+                <motion.div
+                  className="pointer-events-none absolute h-[min(76vw,440px)] w-[min(96vw,560px)] rounded-[50%] border border-mineral/10 sm:h-[440px] sm:w-[560px]"
+                  animate={reduceMotion ? undefined : { rotate: -360 }}
+                  transition={{ duration: 46, repeat: Infinity, ease: "linear" }}
+                >
+                  <span className="absolute right-[12%] top-[8%] h-1 w-1 rounded-full bg-mineral shadow-[0_0_12px_rgba(199,173,131,0.7)]" />
+                </motion.div>
+
+                <WireframeGlobe locations={LOCATIONS} activeIndex={active} />
+              </div>
+
+              <div className="pointer-events-none absolute bottom-8 left-8 right-8 flex items-end justify-between">
+                <p className="technical-label m-0 text-white/28">
+                  Regulatory network / live routing
+                </p>
+                <p className="display-serif m-0 text-2xl text-white/44">
+                  {String(active + 1).padStart(2, "0")}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex min-h-[590px] flex-col bg-[#0b1513] lg:min-h-[650px]">
+              <div className="flex items-center justify-between border-b border-white/10 px-6 py-5 sm:px-8">
+                <div>
+                  <p className="technical-label mb-1 text-white/30">Global office</p>
+                  <p className="m-0 text-xs tracking-[0.08em] text-white/62">
+                    {String(active + 1).padStart(2, "0")} /{" "}
+                    {String(LOCATIONS.length).padStart(2, "0")}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAutoPlay((playing) => !playing)}
+                  className="editorial-link text-white/48 transition-colors hover:text-white"
+                  aria-label={autoPlay ? "Pause office rotation" : "Resume office rotation"}
+                >
+                  <span
+                    className={`inline-block h-1.5 w-1.5 rounded-full ${
+                      autoPlay ? "bg-brand" : "border border-white/40"
+                    }`}
+                  />
+                  {autoPlay ? "Pause" : "Resume"}
+                </button>
+              </div>
+
+              <div className="h-[3px] overflow-hidden bg-white/[0.055]">
+                <span
+                  key={`${slideKey}-${isPaused}`}
+                  className={`location-progress block h-full origin-left bg-brand ${
+                    isPaused ? "is-paused" : ""
+                  }`}
+                />
+              </div>
+
+              <div
+                key={`${slideKey}-photo`}
+                className="location-slide-enter group relative h-[190px] overflow-hidden border-b border-white/10 sm:h-[220px]"
+              >
+                <div
+                  className="absolute inset-0 scale-[1.02] bg-cover bg-center transition-transform duration-[2s] group-hover:scale-[1.07]"
+                  style={{ backgroundImage: `url(${location.photo})` }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#081411]/88 via-[#081411]/42 to-[#081411]/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1513] via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-6 sm:left-8">
+                  <p className="technical-label mb-2 text-brand">{location.region}</p>
+                  <p className="m-0 text-xs tracking-[0.06em] text-white/45">
+                    {location.lat.toFixed(2)}° / {location.lng.toFixed(2)}°
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between px-6 py-8 sm:px-8 sm:py-10">
+                <div key={`${slideKey}-info`} className="location-info-reveal">
+                  <h3 className="display-serif mb-6 text-[clamp(3.5rem,5vw,5.4rem)] leading-[0.82] text-[#f1efe7]">
+                    {location.city}
+                  </h3>
+                  <p className="mb-5 max-w-[430px] text-sm leading-[1.8] text-white/56">
+                    {location.addr}
+                  </p>
+                  <a
+                    href={phoneHref}
+                    className="inline-flex border-b border-brand/40 pb-1 text-sm font-semibold tracking-[0.05em] text-brand transition-colors hover:text-brand-hover"
+                  >
+                    {location.phone}
+                  </a>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
+                  <p className="technical-label m-0 text-white/28">
+                    Select an office below
+                  </p>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={showPrevious}
+                      className="flex h-11 w-11 items-center justify-center border border-white/14 text-white/55 transition-colors hover:border-brand hover:text-brand"
+                      aria-label="Previous office"
+                    >
+                      <span aria-hidden="true">←</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={showNext}
+                      className="flex h-11 w-11 items-center justify-center border border-white/14 text-white/55 transition-colors hover:border-brand hover:text-brand"
+                      aria-label="Next office"
+                    >
+                      <span aria-hidden="true">→</span>
+                    </button>
                   </div>
                 </div>
-
-                {/* Counter badge */}
-                <div className="absolute top-4 right-5 z-10 flex items-center gap-2 rounded-full border border-white/[0.08] bg-black/30 px-4 py-1.5 backdrop-blur-md">
-                  <span className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-white/35">
-                    Office
-                  </span>
-                  <span className="font-heading text-base font-bold text-brand">
-                    {active + 1}/{LOCATIONS.length}
-                  </span>
-                </div>
-              </div>
-
-              {/* Navigation */}
-              <div className="mt-6 flex items-center justify-center gap-3">
-                <button
-                  onClick={prev}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
-                  aria-label="Previous"
-                >
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                    <path d="M10 4L6 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                <div className="flex items-center">
-                  {LOCATIONS.map((l, i) => (
-                    <button
-                      key={i}
-                      onClick={() => goTo(i)}
-                      className="group/dot flex h-8 w-6 items-center justify-center"
-                      aria-label={`${l.city} office`}
-                    >
-                      <span
-                        className={`rounded-full transition-all duration-400 ${
-                          i === active
-                            ? "h-[5px] w-5 bg-brand shadow-[0_0_8px_rgba(233,31,39,0.4)]"
-                            : "h-[4px] w-[4px] bg-text-muted group-hover/dot:bg-brand/40"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-                <button
-                  onClick={next}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border-strong text-text-body transition-all hover:border-brand hover:text-brand"
-                  aria-label="Next"
-                >
-                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-                    <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
               </div>
             </div>
           </div>
 
-          {/* Right: Wireframe Globe (50%) */}
-          <div className="flex w-full items-center justify-center lg:w-1/2">
-            <div className="relative">
-              {/* Outer glow ring */}
-              <div className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(233,31,39,0.04)_0%,transparent_65%)]" />
-              {/* Orbital ring 1 */}
-              <motion.div
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[370px] w-[370px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/[0.06]"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              />
-              {/* Orbital ring 2 */}
-              <motion.div
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand/[0.04]"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 38, repeat: Infinity, ease: "linear" }}
-                style={{ transform: "translate(-50%, -50%) rotateX(60deg)" }}
-              />
-              <WireframeGlobe locations={LOCATIONS} activeIndex={active} />
-              {/* Label: rotate hint */}
-              <p className="mt-3 text-center text-[0.6rem] font-medium uppercase tracking-[0.14em] text-text-muted">
-                Rotating to active location
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile-only: 100+ stat */}
-        <div className="mx-auto mt-14 flex max-w-[320px] items-center justify-center gap-4 rounded-lg border border-border-light bg-white/40 px-8 py-5 backdrop-blur-sm lg:hidden">
-          <span className="font-heading text-4xl font-bold text-brand">100+</span>
-          <div className="text-left">
-            <p className="text-sm font-semibold text-text-primary">Countries</p>
-            <p className="text-xs text-text-body">Served Globally</p>
-          </div>
+          <nav
+            className="office-rail flex snap-x overflow-x-auto border-t border-white/10 lg:grid lg:grid-cols-7"
+            aria-label="Global offices"
+          >
+            {LOCATIONS.map((office, index) => (
+              <button
+                key={office.city}
+                type="button"
+                onClick={() => selectOffice(index)}
+                className={`relative min-w-[145px] snap-start border-r border-white/10 px-5 py-5 text-left transition-colors last:border-r-0 lg:min-w-0 ${
+                  index === active
+                    ? "bg-white/[0.065] text-white"
+                    : "text-white/38 hover:bg-white/[0.03] hover:text-white/72"
+                }`}
+                aria-current={index === active ? "true" : undefined}
+              >
+                <span
+                  className={`absolute left-0 right-0 top-0 h-[2px] origin-left bg-brand transition-transform duration-500 ${
+                    index === active ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+                <span className="mb-2 block text-[0.56rem] tracking-[0.1em] text-brand/65">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="block text-xs font-semibold tracking-[0.02em]">
+                  {office.city}
+                </span>
+              </button>
+            ))}
+          </nav>
         </div>
       </div>
     </section>

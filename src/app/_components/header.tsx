@@ -1,118 +1,129 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
   { label: "Expertise", href: "#expertise" },
-  { label: "Why Us", href: "#why" },
-  { label: "Locations", href: "#locations" },
-  { label: "Contact", href: "#contact" },
+  { label: "Evidence", href: "#why" },
+  { label: "Global", href: "#locations" },
 ];
 
+function BrandMark({ onDark = false }: { onDark?: boolean }) {
+  return (
+    <span className={onDark ? "inline-flex bg-[#f7f3f5] px-3 py-2" : "inline-flex"}>
+      <Image
+        src="/assets/glob-logo.png"
+        alt="GloboScience"
+        width={2560}
+        height={492}
+        priority
+        className="h-auto w-[168px] sm:w-[188px]"
+      />
+    </span>
+  );
+}
+
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  /* Scrollspy — resalta la sección visible en el nav */
-  useEffect(() => {
     const sections = NAV_ITEMS
       .map(({ href }) => document.getElementById(href.slice(1)))
-      .filter((el): el is HTMLElement => el !== null);
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActiveSection(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
+      .filter((element): element is HTMLElement => Boolean(element));
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActiveSection(`#${entry.target.id}`)),
+      { rootMargin: "-42% 0px -50% 0px" },
     );
-    sections.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled ? "glass-nav py-3" : "bg-transparent py-5"
-        }`}
-      >
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6">
-          <a href="#" className="group flex items-center gap-1.5">
-            <svg width="28" height="28" viewBox="0 0 28 28" className="transition-transform duration-500 group-hover:rotate-90">
-              <circle cx="14" cy="14" r="12" stroke="#E91F27" strokeWidth="1.5" fill="none" />
-              <circle cx="14" cy="14" r="4" fill="#E91F27" />
-              <line x1="14" y1="2" x2="14" y2="10" stroke="#E91F27" strokeWidth="1.5" />
-              <line x1="14" y1="18" x2="14" y2="26" stroke="#E91F27" strokeWidth="1.5" />
-              <line x1="2" y1="14" x2="10" y2="14" stroke="#E91F27" strokeWidth="1.5" />
-              <line x1="18" y1="14" x2="26" y2="14" stroke="#E91F27" strokeWidth="1.5" />
-            </svg>
-            <span className="font-heading text-lg font-bold tracking-tight text-text-primary">
-              GloboScience
-            </span>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#131443]/10 bg-[#f7f3f5]/95 py-3 backdrop-blur-xl">
+        <div className="shell flex items-center justify-between">
+          <a href="#" aria-label="GloboScience home">
+            <BrandMark />
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map(({ label, href }) => {
-              const isActive = activeSection === href;
+              const active = activeSection === href;
               return (
                 <a
                   key={label}
                   href={href}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`relative text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-brand after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:bg-brand after:transition-all after:duration-400 hover:after:w-full ${
-                    isActive ? "text-brand after:w-full" : "text-text-body after:w-0"
+                  aria-current={active ? "page" : undefined}
+                  className={`text-[0.7rem] font-semibold tracking-[0.055em] transition-colors ${
+                    active
+                      ? "text-brand"
+                      : "text-[#131443]/58 hover:text-[#131443]"
                   }`}
                 >
                   {label}
                 </a>
               );
             })}
-            <a href="#contact"
-              className="btn-ghost ml-2 rounded-sm px-5 py-2.5 text-[0.72rem]">
-              Get In Touch
+            <a href="#contact" className="btn-primary !min-h-11">
+              Strategic briefing
+              <span aria-hidden="true">↗</span>
             </a>
           </nav>
 
           <button
+            type="button"
             onClick={() => setMenuOpen(true)}
-            className="flex flex-col gap-[5px] p-1 md:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-[#131443]/18 lg:hidden"
             aria-label="Open menu"
+            aria-expanded={menuOpen}
           >
-            <span className="block h-[1.5px] w-6 bg-text-primary transition-all" />
-            <span className="block h-[1.5px] w-6 bg-text-primary" />
-            <span className="block h-[1.5px] w-6 bg-text-primary" />
+            <span className="h-px w-5 bg-[#131443]" />
+            <span className="h-px w-5 bg-[#131443]" />
           </button>
         </div>
       </header>
 
-      <div
-        className={`fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-white/95 backdrop-blur-2xl transition-all duration-500 md:hidden ${
-          menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-      >
-        <button onClick={closeMenu} className="absolute top-6 right-6 text-3xl text-text-primary" aria-label="Close">&times;</button>
-        {NAV_ITEMS.map(({ label, href }, i) => (
-          <a key={label} href={href} onClick={closeMenu}
-            className={`text-2xl font-semibold uppercase tracking-[0.1em] text-text-primary transition-all duration-500 ${
-              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-            style={{ transitionDelay: menuOpen ? `${i * 60}ms` : "0ms" }}
-          >{label}</a>
-        ))}
-        <a href="#contact" onClick={closeMenu}
-          className="mt-4 magnetic-btn rounded-sm bg-brand px-8 py-3 text-sm font-bold uppercase tracking-[0.08em] text-white"
-        >Get In Touch</a>
+      <div className={`fixed inset-0 z-[70] bg-ink transition-all duration-500 lg:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`}>
+        <div className="hairline-grid absolute inset-0 opacity-50" />
+        <div className="shell relative flex h-full flex-col py-6">
+          <div className="flex items-center justify-between">
+            <BrandMark onDark />
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="flex h-11 w-11 items-center justify-center border border-white/18 text-2xl font-light text-white"
+              aria-label="Close menu"
+            >
+              ×
+            </button>
+          </div>
+          <nav className="my-auto flex flex-col" aria-label="Mobile navigation">
+            {NAV_ITEMS.map(({ label, href }, index) => (
+              <a
+                key={label}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="display-serif border-b border-white/10 py-5 text-[clamp(2.7rem,13vw,5rem)] leading-none text-white"
+                style={{ transitionDelay: `${index * 70}ms` }}
+              >
+                <span className="mr-4 align-top font-body text-[0.55rem] tracking-[0.2em] text-brand">0{index + 1}</span>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary btn-on-dark w-full">
+            Begin a strategic briefing
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </>
   );
