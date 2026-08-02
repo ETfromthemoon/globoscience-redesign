@@ -17,7 +17,11 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "GloboScience Inc. | Regulatory Intelligence",
+  metadataBase: new URL("https://globoscience.com"),
+  title: {
+    default: "GloboScience Inc. | Regulatory Intelligence",
+    template: "%s | GloboScience",
+  },
   description:
     "Architects of innovative regulatory pathways from molecule to marketplace. We transform scientific complexity into decisive global progress.",
   openGraph: {

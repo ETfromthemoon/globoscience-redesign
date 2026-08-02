@@ -60,7 +60,7 @@ const INITIAL_VALUES: FormValues = {
   message: "",
 };
 
-export default function Contact() {
+export default function Contact({ asPage = false }: { asPage?: boolean }) {
   const reduceMotion = useReducedMotion();
   const revealRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -174,9 +174,11 @@ export default function Contact() {
         <div className="flex flex-col justify-between border-b border-ink/10 px-6 py-16 lg:min-h-[820px] lg:border-b-0 lg:border-r lg:px-12 lg:py-24">
           <div>
             <span className="eyebrow mb-10">Strategic inquiry</span>
-            <h2 className="display-serif mb-8 max-w-[8ch] text-[clamp(4rem,6.5vw,7rem)] leading-[0.82] text-text-primary">
+            {asPage ? <h1 className="display-serif mb-8 max-w-[8ch] text-[clamp(4rem,6.5vw,7rem)] leading-[0.82] text-text-primary">
               Let&apos;s make complexity move.
-            </h2>
+            </h1> : <h2 className="display-serif mb-8 max-w-[8ch] text-[clamp(4rem,6.5vw,7rem)] leading-[0.82] text-text-primary">
+              Let&apos;s make complexity move.
+            </h2>}
             <p className="max-w-[420px] text-base leading-[1.8] text-text-body">
               Share the inflection point your program is facing. Our team will
               review your inquiry and identify the right strategic leaders to engage.
