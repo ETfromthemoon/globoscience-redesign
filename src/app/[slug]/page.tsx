@@ -5,7 +5,7 @@ import Footer from "../_components/footer";
 import BackToTop from "../_components/back-to-top";
 import ScrollProgress from "../_components/scroll-progress";
 import Contact from "../_components/contact";
-import InteriorPage from "../_components/interior-page";
+import SpecializedContentPage from "../_components/specialized-content-pages";
 import { sitePageBySlug, sitePages } from "../../content/site-content";
 
 export const dynamicParams = false;
@@ -35,7 +35,7 @@ export default async function ContentPage({ params }: PageProps<"/[slug]">) {
         {slug === "contact" ? (
           <div className="pt-[68px]"><Contact asPage /></div>
         ) : (
-          <InteriorPage page={page} />
+          <SpecializedContentPage page={page} />
         )}
       </main>
       <Footer />

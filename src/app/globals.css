@@ -747,6 +747,16 @@ select:focus-visible {
   animation: inner-page-enter 1s var(--ease-luxury) both;
 }
 
+.about-place-rail {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.about-place-rail::-webkit-scrollbar { display: none; }
+
+.expertise-matrix summary::-webkit-details-marker { display: none; }
+.expertise-matrix summary::marker { content: ""; }
+
 @keyframes inner-page-enter {
   from { opacity: 0; filter: blur(8px); transform: translateY(32px); }
   to { opacity: 1; filter: blur(0); transform: translateY(0); }
