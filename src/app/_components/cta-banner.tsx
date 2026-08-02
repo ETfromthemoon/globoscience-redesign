@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import CTAMolecularField from "./cta-molecular-field";
 
@@ -31,10 +32,10 @@ export default function CTABanner() {
           Regulatory science can be more than a requirement. In the right hands,
           it becomes a strategic advantage for patients, programs, and markets.
         </p>
-        <a href="#contact" className="btn-primary btn-on-dark magnetic-btn">
+        <Link href="/contact" className="btn-primary btn-on-dark magnetic-btn">
           Schedule a consultation
           <span aria-hidden="true">↗</span>
-        </a>
+        </Link>
       </div>
 
       <p className="absolute bottom-7 left-1/2 z-10 m-0 -translate-x-1/2 whitespace-nowrap text-[0.62rem] tracking-[0.06em] text-white/20">

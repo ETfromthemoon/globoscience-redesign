@@ -1,13 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Evidence", href: "#why" },
-  { label: "Global", href: "#locations" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Expertise", href: "/expertise" },
+  { label: "Approach", href: "/approach" },
+  { label: "Why us", href: "/why-globoscience" },
+  { label: "Global", href: "/global-network" },
 ];
 
 function BrandMark({ onDark = false }: { onDark?: boolean }) {
@@ -26,20 +30,8 @@ function BrandMark({ onDark = false }: { onDark?: boolean }) {
 }
 
 export default function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-
-  useEffect(() => {
-    const sections = NAV_ITEMS
-      .map(({ href }) => document.getElementById(href.slice(1)))
-      .filter((element): element is HTMLElement => Boolean(element));
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setActiveSection(`#${entry.target.id}`)),
-      { rootMargin: "-42% 0px -50% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -50,15 +42,15 @@ export default function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#131443]/10 bg-[#f7f3f5]/95 py-3 backdrop-blur-xl">
         <div className="shell flex items-center justify-between">
-          <a href="#" aria-label="GloboScience home">
+          <Link href="/" aria-label="GloboScience home">
             <BrandMark />
-          </a>
+          </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map(({ label, href }) => {
-              const active = activeSection === href;
+              const active = pathname === href;
               return (
-                <a
+                <Link
                   key={label}
                   href={href}
                   aria-current={active ? "page" : undefined}
@@ -69,19 +61,19 @@ export default function Header() {
                   }`}
                 >
                   {label}
-                </a>
+                </Link>
               );
             })}
-            <a href="#contact" className="btn-primary !min-h-11">
+            <Link href="/contact" className="btn-primary !min-h-11">
               Strategic briefing
               <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </nav>
 
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-[#131443]/18 lg:hidden"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] border border-[#131443]/18 xl:hidden"
             aria-label="Open menu"
             aria-expanded={menuOpen}
           >
@@ -91,7 +83,7 @@ export default function Header() {
         </div>
       </header>
 
-      <div className={`fixed inset-0 z-[70] bg-ink transition-all duration-500 lg:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`}>
+      <div className={`fixed inset-0 z-[70] bg-ink transition-all duration-500 xl:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`}>
         <div className="hairline-grid absolute inset-0 opacity-50" />
         <div className="shell relative flex h-full flex-col py-6">
           <div className="flex items-center justify-between">
@@ -107,22 +99,22 @@ export default function Header() {
           </div>
           <nav className="my-auto flex flex-col" aria-label="Mobile navigation">
             {NAV_ITEMS.map(({ label, href }, index) => (
-              <a
+              <Link
                 key={label}
                 href={href}
                 onClick={() => setMenuOpen(false)}
-                className="display-serif border-b border-white/10 py-5 text-[clamp(2.7rem,13vw,5rem)] leading-none text-white"
+                className="display-serif border-b border-white/10 py-3 text-[clamp(2.2rem,10vw,4.4rem)] leading-none text-white"
                 style={{ transitionDelay: `${index * 70}ms` }}
               >
                 <span className="mr-4 align-top font-body text-[0.55rem] tracking-[0.2em] text-brand">0{index + 1}</span>
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary btn-on-dark w-full">
+          <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-primary btn-on-dark w-full">
             Begin a strategic briefing
             <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       </div>
     </>

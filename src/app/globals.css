@@ -743,6 +743,15 @@ select:focus-visible {
 
 .location-slide-enter { animation: slide-in 0.8s var(--ease-luxury) forwards; }
 
+.inner-page-enter {
+  animation: inner-page-enter 1s var(--ease-luxury) both;
+}
+
+@keyframes inner-page-enter {
+  from { opacity: 0; filter: blur(8px); transform: translateY(32px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
 .location-progress {
   animation: location-progress 5s linear forwards;
 }

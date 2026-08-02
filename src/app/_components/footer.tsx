@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Evidence", href: "#why" },
-  { label: "Global Network", href: "#locations" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Expertise", href: "/expertise" },
+  { label: "Approach", href: "/approach" },
+  { label: "Why GloboScience", href: "/why-globoscience" },
+  { label: "Global Network", href: "/global-network" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -31,9 +35,9 @@ export default function Footer() {
             <p className="technical-label mb-6 text-brand">Navigate</p>
             <nav className="flex flex-col gap-3">
               {LINKS.map((link) => (
-                <a key={link.label} href={link.href} className="text-sm text-white/48 transition-colors hover:text-white">
+                <Link key={link.label} href={link.href} className="text-sm text-white/48 transition-colors hover:text-white">
                   {link.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
